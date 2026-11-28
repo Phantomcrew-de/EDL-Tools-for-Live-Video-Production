@@ -1,0 +1,138 @@
+{
+  "name": "edl-tool-suite",
+  "productName": "EDL Tool Suite",
+  "version": "1.0.3",
+  "description": "Live markers, review player, EDL editor, converter and SMPTE LTC tools for live productions and DaVinci Resolve.",
+  "homepage": "https://phantomcrew-de.github.io/EDL-Tools-for-Live-Video-Production/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/phantomcrew-de/EDL-Tools-for-Live-Video-Production.git"
+  },
+  "bugs": {
+    "url": "https://github.com/phantomcrew-de/EDL-Tools-for-Live-Video-Production/issues"
+  },
+  "author": {
+    "name": "Julius Köster · Phantomcrew",
+    "email": "julius@phantomcrew.de",
+    "url": "https://phantomcrew.de"
+  },
+  "license": "GPL-3.0-only",
+  "private": true,
+  "main": "electron/main.js",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "start": "electron .",
+    "dev": "cross-env EDL_DEV=1 electron .",
+    "serve": "node scripts/serve.mjs web 8787",
+    "build:sw": "node scripts/build-sw.mjs",
+    "test": "node --test test/*.test.js",
+    "test:smoke": "node test/smoke.mjs",
+    "test:e2e": "node test/e2e.mjs",
+    "lint:security": "node scripts/check-security.mjs",
+    "predist": "npm run build:sw && npm test && npm run lint:security",
+    "dist": "electron-builder",
+    "dist:mac": "npm run predist && electron-builder --mac --arm64 --x64 && node scripts/collect-artifacts.mjs",
+    "dist:win": "npm run predist && electron-builder --win --x64 --arm64 && node scripts/collect-artifacts.mjs",
+    "dist:linux": "npm run predist && electron-builder --linux AppImage --x64 --arm64 && node scripts/collect-artifacts.mjs",
+    "dist:dir": "electron-builder --dir",
+    "build:macos": "bash scripts/build-macos.sh",
+    "build:windows": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-windows.ps1",
+    "android:init": "cap add android && node scripts/android-patch.mjs && npx --yes @capacitor/assets generate --android --assetPath resources",
+    "android:sync": "npm run build:sw && cap sync android && node scripts/android-patch.mjs",
+    "android:open": "cap open android",
+    "android:apk": "npm run android:sync && node scripts/android-build.mjs && node scripts/collect-artifacts.mjs",
+    "sbom": "node scripts/sbom-web.mjs && cyclonedx-npm --output-format JSON --output-file sbom/edl-tool-suite.npm.cdx.json --spec-version 1.6",
+    "audit": "npm audit --audit-level=moderate",
+    "sbom:web": "node scripts/sbom-web.mjs"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^8.4.0",
+    "@capacitor/cli": "^8.4.0",
+    "@capacitor/core": "^8.4.0",
+    "@capacitor/filesystem": "^8.0.0",
+    "@capacitor/share": "^8.0.0",
+    "@cyclonedx/cyclonedx-npm": "^4.0.0",
+    "cross-env": "^10.0.0",
+    "electron": "^45.4.1",
+    "electron-builder": "^26.15.6",
+    "playwright": "^1.57.0"
+  },
+  "build": {
+    "appId": "de.phantomcrew.edlsuite",
+    "productName": "EDL Tool Suite",
+    "copyright": "© Phantomcrew – GPL-3.0",
+    "artifactName": "EDL-Tool-Suite-${os}-${arch}.${ext}",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**/*",
+      "web/**/*",
+      "!web/sw.js",
+      "!web/404.html",
+      "!web/EDL_Tabs.html",
+      "build/icon.png",
+      "package.json",
+      "LICENSE"
+    ],
+    "asar": true,
+    "npmRebuild": false,
+    "electronLanguages": [
+      "de",
+      "en-US",
+      "en-GB"
+    ],
+    "electronFuses": {
+      "runAsNode": false,
+      "enableCookieEncryption": true,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true,
+      "loadBrowserProcessSpecificV8Snapshot": false,
+      "grantFileProtocolExtraPrivileges": false
+    },
+    "mac": {
+      "category": "public.app-category.video",
+      "target": [
+        "dmg"
+      ],
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist",
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "Der LTC-Reader liest Timecode über einen Audio-Eingang. Das Signal wird nur lokal ausgewertet. / The LTC reader reads timecode from an audio input; the signal is analysed locally only."
+      }
+    },
+    "dmg": {
+      "title": "EDL Tool Suite"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "deleteAppDataOnUninstall": true,
+      "artifactName": "EDL-Tool-Suite-${os}-${arch}-Setup.${ext}",
+      "buildUniversalInstaller": false
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "AudioVideo",
+      "synopsis": "EDL & timecode tools for live production",
+      "maintainer": "Phantomcrew <julius@phantomcrew.de>"
+    },
+    "publish": null
+  }
+}

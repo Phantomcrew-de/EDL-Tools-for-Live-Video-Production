@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <title>EDL Editor · EDL Tool Suite</title>
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../assets/css/suite.css">
+</head>
+<body class="tool tool-editor">
+  <header class="tool-bar standalone-only">
+    <a class="tool-brand" href="../app.html#editor"><img src="../assets/icons/icon-48.png" alt="" width="24" height="24"> EDL Tool Suite</a>
+    <div class="segmented" role="group" aria-label="Language">
+      <button type="button" data-set-lang="de">DE</button>
+      <button type="button" data-set-lang="en">EN</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="page-head">
+      <div>
+        <h1 class="page-title" data-i18n="ed.title">EDL-Editor</h1>
+        <p class="page-sub" data-i18n="ed.sub">Timecodes verschieben, Framerate umrechnen, Markerfarben tauschen und Einträge bearbeiten.</p>
+      </div>
+      <div class="page-actions">
+        <button class="btn btn--sm btn--ghost" type="button" id="undo" disabled><span aria-hidden="true">↶</span> <span data-i18n="ed.undo">Rückgängig</span></button>
+        <button class="btn btn--sm btn--ghost" type="button" id="new-empty" data-i18n="ed.newEmpty">Leere EDL</button>
+      </div>
+    </div>
+
+    <section class="card" id="open-card">
+      <div class="dropzone" id="drop" role="button" tabindex="0">
+        <strong data-i18n="ed.drop">EDL-Datei öffnen oder hierher ziehen</strong>
+        <span class="xsmall" data-i18n="ed.dropHint">.edl (CMX3600 / DaVinci Resolve Marker) – die Datei verlässt dein Gerät nicht.</span>
+      </div>
+      <input type="file" id="file" accept=".edl,text/plain" hidden>
+    </section>
+
+    <div id="workspace" hidden>
+      <section class="card">
+        <div class="grid grid-4">
+          <div class="field">
+            <label for="title" data-i18n="ed.edlTitle">Titel</label>
+            <input class="input" id="title" type="text" maxlength="120" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="fps" data-i18n="ed.fps">Framerate der EDL</label>
+            <select class="select" id="fps"></select>
+          </div>
+          <div class="field">
+            <span class="label" data-i18n="ed.format">Format</span>
+            <label class="check"><input type="checkbox" id="df"> <span data-i18n="ed.df">Drop-Frame (29,97/59,94)</span></label>
+          </div>
+          <div class="field">
+            <span class="label" data-i18n="ed.file">Datei</span>
+            <span class="badge" id="file-info">–</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid grid-3 mt-4 editor-tools">
+        <div class="card">
+          <div class="card-head"><h2 class="card-title" data-i18n="ed.offset">Offset</h2></div>
+          <div class="stack-sm">
+            <input class="input input--mono" id="offset" type="text" value="+00:00:00:00" spellcheck="false" aria-label="Offset">
+            <span class="hint" data-i18n="ed.offsetHint">± HH:MM:SS:FF oder Frames (z. B. -12)</span>
+            <label class="check"><input type="checkbox" id="wrap" checked> <span data-i18n="ed.wrap">Bei 24 h umbrechen</span></label>
+            <button class="btn" type="button" id="apply-offset" data-i18n="ed.applyOffset">Offset anwenden</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2 class="card-title" data-i18n="ed.convert">Framerate umrechnen</h2></div>
+          <div class="stack-sm">
+            <select class="select" id="to-fps" aria-label="Target frame rate"></select>
+            <span class="hint" data-i18n="ed.convertHint">Behält die Echtzeit-Position bei (z. B. 25 → 23,976 fps).</span>
+            <button class="btn" type="button" id="apply-convert" data-i18n="ed.applyConvert">Umrechnen</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2 class="card-title" data-i18n="ed.colors">Farben</h2></div>
+          <div class="stack-sm">
+            <div class="row" id="color-chips"></div>
+            <span class="hint" data-i18n="ed.colorsHint">Farbe anklicken, um alle Marker dieser Farbe umzufärben.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card mt-4">
+        <div class="card-head">
+          <h2 class="card-title"><span data-i18n="ed.entries">Einträge</span> <span class="badge" id="count">0</span></h2>
+          <div class="row">
+            <span class="hint" id="sel-info"></span>
+            <button class="btn btn--sm btn--ghost" type="button" id="sel-color" data-i18n="ed.selColor" disabled>Farbe für Auswahl</button>
+            <button class="btn btn--sm btn--danger" type="button" id="sel-delete" data-i18n="ed.selDelete" disabled>Auswahl löschen</button>
+            <button class="btn btn--sm btn--ghost" type="button" id="sort" data-i18n="ed.sort">Nach TC sortieren</button>
+            <button class="btn btn--sm btn--ghost" type="button" id="add-row" data-i18n="ed.addRow">+ Eintrag</button>
+          </div>
+        </div>
+        <div class="table-wrap editor-table">
+          <table class="table">
+            <thead>
+              <tr>
+                <th class="col-check"><input type="checkbox" id="sel-all" aria-label="Select all"></th>
+                <th class="col-color" data-i18n="ed.colColor">Farbe</th>
+                <th class="col-tc" data-i18n="ed.colTc">Timecode</th>
+                <th data-i18n="ed.colText">Text</th>
+                <th class="col-act"><span class="sr-only" data-i18n="common.delete">Löschen</span></th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div class="row row--between mt-4" id="export-row">
+          <button class="btn btn--ghost" type="button" id="close" data-i18n="ed.close">Datei schließen</button>
+          <button class="btn btn--primary" type="button" id="save"><span aria-hidden="true">💾</span> <span data-i18n="ed.save">EDL herunterladen</span></button>
+        </div>
+      </section>
+    </div>
+
+    <footer class="foot standalone-only">
+      <span>EDL Tool Suite · GPL-3.0</span>
+      <span><a href="../privacy.html" data-i18n="foot.privacy">Datenschutz</a> · <a href="../download.html" data-i18n="foot.apps">Apps</a></span>
+    </footer>
+  </main>
+
+  <script src="../assets/js/edl-core.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/tool-editor.js"></script>
+</body>
+</html>

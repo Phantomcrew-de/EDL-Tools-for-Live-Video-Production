@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <title>EDL Live · EDL Tool Suite</title>
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../assets/css/suite.css">
+</head>
+<body class="tool tool-live">
+  <header class="tool-bar standalone-only">
+    <a class="tool-brand" href="../app.html#live"><img src="../assets/icons/icon-48.png" alt="" width="24" height="24"> EDL Tool Suite</a>
+    <div class="segmented" role="group" aria-label="Language">
+      <button type="button" data-set-lang="de">DE</button>
+      <button type="button" data-set-lang="en">EN</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="page-head">
+      <div>
+        <h1 class="page-title" data-i18n="live.title">Live-Marker</h1>
+        <p class="page-sub" data-i18n="live.sub">Marker während der Produktion setzen und als Resolve-EDL exportieren.</p>
+      </div>
+      <div class="page-actions">
+        <button class="btn btn--ghost btn--sm" type="button" id="btn-ltc" data-i18n-title="live.ltcHint"><span aria-hidden="true">📡</span> <span data-i18n="live.ltc">LTC-Generator</span></button>
+        <button class="btn btn--ghost btn--sm" type="button" id="btn-share" data-i18n-title="live.shareHint"><span aria-hidden="true">🔗</span> <span data-i18n="live.share">Link teilen</span></button>
+      </div>
+    </div>
+
+    <section class="live-top">
+      <div class="card">
+        <div class="tc-display" id="timer" aria-live="off">00:00:00:00</div>
+        <div class="tc-meta">
+          <span class="badge" id="tc-info">25 fps</span>
+          <span class="badge" id="count-info">0</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="grid grid-2">
+          <div class="field">
+            <label for="project-title" data-i18n="live.project">Projekt</label>
+            <input class="input" id="project-title" type="text" maxlength="120" autocomplete="off" data-i18n-placeholder="live.projectPh">
+          </div>
+          <div class="field">
+            <label for="project-select" data-i18n="live.saved">Gespeicherte Projekte</label>
+            <select class="select" id="project-select"></select>
+          </div>
+        </div>
+        <div class="row mt-3">
+          <button class="btn btn--sm" type="button" id="btn-new" data-i18n="live.new">Neu</button>
+          <button class="btn btn--sm btn--danger" type="button" id="btn-delete-project" data-i18n="live.deleteProject">Projekt löschen</button>
+          <span class="hint grow" data-i18n="live.autosave">Wird automatisch lokal gespeichert.</span>
+        </div>
+        <hr class="mt-3 mb-3">
+        <div class="grid grid-3">
+          <div class="field">
+            <label for="tz" data-i18n="live.tz">Zeitzone</label>
+            <select class="select" id="tz"></select>
+          </div>
+          <div class="field">
+            <label for="fps" data-i18n="live.fps">Framerate</label>
+            <select class="select" id="fps"></select>
+          </div>
+          <div class="field">
+            <label for="latency" data-i18n="live.latency">Latenz (ms)</label>
+            <input class="input input--mono" id="latency" type="number" step="10" min="-10000" max="10000" value="0">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title" data-i18n="live.buttons">Marker-Buttons</h2>
+        <div class="row">
+          <label class="label" for="preset" data-i18n="live.preset">Preset</label>
+          <select class="select select--sm live-preset" id="preset"></select>
+          <button class="btn btn--ghost btn--sm" type="button" id="btn-save-preset" data-i18n="live.savePreset">Als Preset speichern</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="btn-delete-preset" data-i18n="live.deletePreset">Preset entfernen</button>
+          <button class="btn btn--sm" type="button" id="btn-edit" aria-pressed="false" data-i18n="live.edit">Layout bearbeiten</button>
+        </div>
+      </div>
+      <div class="row live-edit-bar" id="edit-bar" hidden>
+        <button class="btn btn--sm" type="button" id="btn-add-custom" data-i18n="live.addCustom">+ Eigener Button</button>
+        <button class="btn btn--sm btn--ghost" type="button" id="btn-reset-layout" data-i18n="live.resetLayout">Layout zurücksetzen</button>
+        <label class="check"><span data-i18n="live.size">Größe</span> <input type="range" id="size" min="70" max="160" step="5" value="100"></label>
+      </div>
+      <div class="marker-grid" id="marker-grid"></div>
+      <p class="hint mt-3" data-i18n="live.hotkeys">Tastatur: 1–9 und 0 lösen die ersten zehn Buttons aus.</p>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title" data-i18n="live.list">Marker-Liste</h2>
+        <div class="row">
+          <button class="btn btn--sm btn--ghost" type="button" id="btn-clear" data-i18n="live.clear">Alle löschen</button>
+        </div>
+      </div>
+      <ul class="mlist" id="marker-list"></ul>
+      <div class="row row--between mt-4">
+        <span class="hint" data-i18n="live.storage">Projekte, Buttons und Presets bleiben nur auf diesem Gerät.</span>
+        <div class="row" id="export-row">
+          <button class="btn" type="button" id="btn-edit-ws" hidden><span aria-hidden="true">🛠️</span> <span data-i18n="live.editWs">Im Editor bearbeiten</span></button>
+          <button class="btn btn--primary" type="button" id="btn-download"><span aria-hidden="true">💾</span> <span data-i18n="live.download">EDL herunterladen</span></button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot standalone-only">
+      <span>EDL Tool Suite · GPL-3.0</span>
+      <span><a href="../privacy.html" data-i18n="foot.privacy">Datenschutz</a> · <a href="../download.html" data-i18n="foot.apps">Apps</a></span>
+    </footer>
+  </main>
+
+  <dialog class="dialog" id="custom-dialog">
+    <form method="dialog" id="custom-form">
+      <div class="dialog-body">
+        <h2 class="dialog-title" data-i18n="live.customTitle">Eigener Button</h2>
+        <div class="field">
+          <label for="c-template" data-i18n="live.cTemplate">Vorlage</label>
+          <select class="select" id="c-template"></select>
+        </div>
+        <div class="field">
+          <label for="c-label" data-i18n="live.cLabel">Beschriftung</label>
+          <input class="input" id="c-label" type="text" maxlength="40" required autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="c-comment" data-i18n="live.cComment">Marker-Text</label>
+          <input class="input" id="c-comment" type="text" maxlength="200" autocomplete="off" data-i18n-placeholder="live.cCommentPh">
+          <span class="hint" data-i18n="live.cCommentHint">{text} fragt beim Klick nach einem Zusatztext.</span>
+        </div>
+        <div class="grid grid-2">
+          <div class="field">
+            <label for="c-emoji" data-i18n="live.cEmoji">Emoji</label>
+            <input class="input" id="c-emoji" type="text" maxlength="8" autocomplete="off" list="emoji-list">
+            <datalist id="emoji-list"></datalist>
+          </div>
+          <div class="field">
+            <span class="label" data-i18n="live.cColor">Farbe</span>
+            <div class="row" id="c-colors"></div>
+          </div>
+        </div>
+      </div>
+      <div class="dialog-actions">
+        <button class="btn btn--ghost" type="button" id="c-cancel" data-i18n="common.cancel">Abbrechen</button>
+        <button class="btn btn--primary" type="submit" data-i18n="common.save">Speichern</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="../assets/js/edl-core.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/tool-live.js"></script>
+</body>
+</html>

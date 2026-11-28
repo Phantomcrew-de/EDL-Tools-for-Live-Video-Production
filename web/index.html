@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!-- CleverReach is only framed after a click in the newsletter dialog (two-click solution) -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; frame-src https://seu2.cleverreach.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1F2465">
+<meta name="description" content="EDL Tool Suite: Live-Marker, Review-Player und EDL-Bearbeitung für Live-Produktionen und DaVinci Resolve – im Browser oder als App.">
+<title>Phantomcrew EDL Tool Suite – Showcase</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+<link rel="stylesheet" href="assets/css/landing.css">
+</head>
+<body>
+<!-- Animierter Hintergrund -->
+<div class="wave-container" aria-hidden="true">
+<svg class="wave" preserveAspectRatio="none" viewBox="0 0 1200 120">
+<path d="M0 49 C 300,120 900,-20 1200,49 L 1200 130 L 0 130 Z"></path>
+</svg>
+<svg class="wave" preserveAspectRatio="none" viewBox="0 0 1200 120">
+<path d="M0 49 C 300,120 900,-20 1200,49 L 1200 130 L 0 130 Z"></path>
+</svg>
+<svg class="wave" preserveAspectRatio="none" viewBox="0 0 1200 120">
+<path d="M0 49 C 300,120 900,-20 1200,49 L 1200 130 L 0 130 Z"></path>
+</svg>
+</div>
+<header>
+  <a href="https://phantomcrew.de/" class="logo-link" rel="noopener">
+    <img src="assets/img/phantomcrew-mark.png" alt="Phantomcrew Logo" class="logo-img">
+  </a>
+<h1>EDL Tool Suite</h1>
+<p>Vier schlanke Web-Apps für Live-Marker, Reviews und schnelle EDL Bearbeitung, optimiert für DaVinci Resolve und deine Produktionen</p><br>
+<div id="language-switcher">
+<button type="button" data-lang="de" aria-label="Deutsch">🇩🇪</button>
+<button type="button" data-lang="en" aria-label="English">🇬🇧</button>
+</div>
+</header>
+<main class="container"><div class="tool-grid-wrapper"><section class="tool-grid">
+<div class="card" data-tool="tool1" role="button" tabindex="0">
+<div aria-hidden="true" class="icon">🎛️</div>
+<h3>EDL Live</h3>
+<p>Setze Marker während der Live-Produktion mit präzisem Frame-Timing und exportiere sie sofort als Resolve-kompatible EDL</p>
+</div>
+<div class="card" data-tool="tool2" role="button" tabindex="0">
+<div aria-hidden="true" class="icon">🎬</div>
+<h3>EDL Player</h3>
+<p>Spiele Clips ab, füge an jeder Stelle Kommentare hinzu und exportiere deine Anmerkungen als Marker-EDL für den Schnitt</p>
+</div>
+<div class="card" data-tool="tool3" role="button" tabindex="0">
+<div aria-hidden="true" class="icon">📝</div>
+<h3>EDL Offset</h3>
+<p>Korrigiere Timecode-Versätze in bestehenden EDLs – perfekt nach Re-Encodes oder Frame-Rate-Änderungen</p>
+</div>
+<div class="card" data-tool="tool4" role="button" tabindex="0">
+<div aria-hidden="true" class="icon">🎨</div>
+<h3>EDL Color</h3>
+<p>Gib deinen Markern einheitliche Farben oder neue Farbcodes – alles per Klick, inklusive Vorschau</p>
+</div>
+</section><div class="smartphone-viewer" id="viewer">
+<div class="smartphone"><button type="button" id="closeViewer" aria-label="Schließen">×</button><div class="carousel"><img src="screens/tool1_1.jpg" alt=""/><img src="screens/tool1_2.jpg" alt=""/><img src="screens/tool1_3.jpg" alt=""/></div></div>
+</div></div>
+<section class="features">
+<h2>Highlights des Juni-Updates</h2>
+<ul class="feature-list">
+<li>Komplett vereint in einer Suite mit einheitlichem Look &amp; Feel</li>
+<li>Mobile-optimierte Oberfläche – ideal für Tablet &amp; Smartphone</li>
+<li>Unterstützt Resolve-Markerfarben (<code>|C:</code>) &amp; Kommentare (<code>|M:</code>)</li>
+<li>Direkte Bearbeitung von Kommentaren und Timecodes im Browser</li>
+<li>Integrierte Hilfe-Overlays für einen schnellen Einstieg</li>
+<li>Open Source &amp; kostenlos auf GitHub verfügbar</li>
+</ul>
+</section><section class="cta-section">
+<a class="btn" id="ctaLaunch" href="app.html" rel="noopener noreferrer" target="_blank">🚀 Suite starten</a>
+<a class="btn download" id="ctaDownload" href="download.html">⬇️ App herunterladen</a>
+<a class="btn secondary" id="ctaGithub" href="https://github.com/phantomcrew-de/EDL-Tools-for-Live-Video-Production" rel="noopener noreferrer" target="_blank">⭐️ GitHub Repo</a>
+<p class="cta-platforms" id="ctaPlatforms">Auch als App für macOS, Windows, Linux &amp; Android</p>
+<div class="cta-extra">
+<a class="bmc-button" href="https://www.buymeacoffee.com/phantomcrew" rel="noopener noreferrer" target="_blank"><span aria-hidden="true">☕</span><span>Buy me a coffee</span></a>
+<button type="button" class="newsletter-button" id="newsletterOpen">✉️ Newsletter</button>
+</div>
+</section></main>
+
+<footer class="site-footer">
+  <a href="privacy.html" id="footPrivacy">Datenschutz</a> · <a href="https://phantomcrew.de/impressum" rel="noopener" id="footImprint">Impressum</a>
+</footer>
+
+<!-- Newsletter-Pop-up: das Formular des Anbieters wird erst nach Klick geladen -->
+<div id="newsletterModal" role="dialog" aria-modal="true" aria-labelledby="nlTitle">
+  <div class="modal-content">
+    <button type="button" id="newsletterClose" aria-label="Pop-up schließen">×</button>
+    <div class="newsletter-consent" id="newsletterConsent">
+      <h2 id="nlTitle">Newsletter</h2>
+      <p id="nlText">Die Anmeldung erfolgt über ein Formular von CleverReach. Beim Laden werden Daten (u. a. deine IP-Adresse) an CleverReach übertragen.</p>
+      <div class="newsletter-actions">
+        <button type="button" class="btn" id="newsletterLoad">Formular laden</button>
+        <a class="btn secondary" id="newsletterTab" href="https://seu2.cleverreach.com/f/380847-413132/" target="_blank" rel="noopener noreferrer">In neuem Tab öffnen</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/landing.js"></script>
+</body>
+</html>

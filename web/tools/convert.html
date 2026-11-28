@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <title>Konverter · EDL Tool Suite</title>
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../assets/css/suite.css">
+</head>
+<body class="tool tool-convert">
+  <header class="tool-bar standalone-only">
+    <a class="tool-brand" href="../app.html#convert"><img src="../assets/icons/icon-48.png" alt="" width="24" height="24"> EDL Tool Suite</a>
+    <div class="segmented" role="group" aria-label="Language">
+      <button type="button" data-set-lang="de">DE</button>
+      <button type="button" data-set-lang="en">EN</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="page-head">
+      <div>
+        <h1 class="page-title" data-i18n="cv.title">Konverter</h1>
+        <p class="page-sub" data-i18n="cv.sub">Marker zwischen DaVinci Resolve, Adobe Audition, Audacity, Final Cut Pro und Ardour austauschen.</p>
+      </div>
+    </div>
+
+    <section class="split">
+      <div class="card stack">
+        <div class="dropzone" id="drop" role="button" tabindex="0">
+          <strong data-i18n="cv.drop">Dateien öffnen oder hierher ziehen</strong>
+          <span class="xsmall" data-i18n="cv.dropHint">.edl · Audition-CSV · Audacity-TXT · CSV · Ardour-Session (.ardour) – mehrere Dateien möglich</span>
+        </div>
+        <input type="file" id="files" multiple accept=".edl,.csv,.txt,.ardour,.xml,text/plain" hidden>
+        <ul class="mlist" id="file-list"></ul>
+      </div>
+
+      <div class="card stack">
+        <div class="field">
+          <label for="target" data-i18n="cv.target">Zielformat</label>
+          <select class="select" id="target">
+            <option value="edl" data-i18n="cv.tEdl">DaVinci Resolve Marker-EDL (.edl)</option>
+            <option value="audition" data-i18n="cv.tAudition">Adobe Audition Marker (.csv)</option>
+            <option value="audacity" data-i18n="cv.tAudacity">Audacity Labels (.txt)</option>
+            <option value="csv" data-i18n="cv.tCsv">Tabelle / Excel (.csv)</option>
+            <option value="fcpxml" data-i18n="cv.tFcp">Final Cut Pro / Resolve (.fcpxml)</option>
+            <option value="ardour" data-i18n="cv.tArdour">In Ardour-Session einfügen (.ardour)</option>
+          </select>
+        </div>
+        <div class="grid grid-2">
+          <div class="field">
+            <label for="fps" data-i18n="cv.fps">Framerate</label>
+            <select class="select" id="fps"></select>
+          </div>
+          <div class="field">
+            <label for="start" data-i18n="cv.start">Start-TC (= 0 s)</label>
+            <input class="input input--mono" id="start" type="text" value="00:00:00:00" spellcheck="false">
+          </div>
+        </div>
+        <p class="hint" data-i18n="cv.startHint">Bei Resolve-Timelines meist 01:00:00:00. Zeitangaben in Audio-Programmen werden relativ zu diesem Timecode berechnet.</p>
+        <div class="stack-sm" id="ardour-opts" hidden>
+          <div class="field">
+            <span class="label" data-i18n="cv.session">Ardour-Session</span>
+            <button class="btn" type="button" id="session-btn" data-i18n="cv.sessionBtn">Session-Datei wählen …</button>
+            <input type="file" id="session" accept=".ardour,.xml" hidden>
+            <span class="hint" id="session-name"></span>
+          </div>
+          <label class="check"><input type="checkbox" id="locked"> <span data-i18n="cv.locked">Marker sperren</span></label>
+          <label class="check"><input type="checkbox" id="cue"> <span data-i18n="cv.cue">Als Cue-Marker</span></label>
+        </div>
+        <label class="check" id="ranges-opt"><input type="checkbox" id="ranges"> <span data-i18n="cv.ranges">Ardour-Bereiche (Ranges) übernehmen</span></label>
+        <div class="row row--end" id="export-row">
+          <button class="btn btn--primary" type="button" id="run"><span aria-hidden="true">🔄</span> <span data-i18n="cv.run">Konvertieren &amp; herunterladen</span></button>
+        </div>
+        <div class="field">
+          <label for="preview" data-i18n="cv.preview">Vorschau (erste Datei)</label>
+          <textarea class="input" id="preview" readonly rows="10" spellcheck="false"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot standalone-only">
+      <span>EDL Tool Suite · GPL-3.0</span>
+      <span><a href="../privacy.html" data-i18n="foot.privacy">Datenschutz</a> · <a href="../download.html" data-i18n="foot.apps">Apps</a></span>
+    </footer>
+  </main>
+
+  <script src="../assets/js/edl-core.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/tool-convert.js"></script>
+</body>
+</html>

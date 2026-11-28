@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <title>Hilfe · EDL Tool Suite</title>
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../assets/css/suite.css">
+</head>
+<body class="tool tool-help">
+  <header class="tool-bar standalone-only">
+    <a class="tool-brand" href="../app.html#help"><img src="../assets/icons/icon-48.png" alt="" width="24" height="24"> EDL Tool Suite</a>
+    <div class="segmented" role="group" aria-label="Language">
+      <button type="button" data-set-lang="de">DE</button>
+      <button type="button" data-set-lang="en">EN</button>
+    </div>
+  </header>
+
+  <main class="page page--narrow">
+    <!-- ======================= DEUTSCH ======================= -->
+    <article class="card prose" data-lang-only="de">
+      <h1>Hilfe &amp; Kurzanleitung</h1>
+      <p>Die EDL Tool Suite besteht aus fünf Werkzeugen, die alle lokal auf deinem Gerät laufen. Es gibt keinen Server, kein Konto und kein Tracking. Daten bleiben im Browser bzw. in der App gespeichert, bis du sie löschst.</p>
+
+      <h2>🎛️ EDL Live – Marker während der Produktion</h2>
+      <ol>
+        <li>Projekttitel eingeben (oder ein gespeichertes Projekt wählen).</li>
+        <li>Zeitzone und Framerate so einstellen, wie sie im Bildmischer bzw. in der Kamera eingestellt sind. „Systemzeit“ nutzt die Uhr dieses Geräts inklusive Sommerzeit.</li>
+        <li>Während der Aufnahme die Marker-Buttons drücken – oder die Tasten <kbd>1</kbd>–<kbd>9</kbd>, <kbd>0</kbd>.</li>
+        <li>Mit <strong>EDL herunterladen</strong> exportieren.</li>
+      </ol>
+      <p>Mit <strong>Layout bearbeiten</strong> lassen sich Buttons verschieben, entfernen, eigene Buttons (Text, Emoji, Farbe, Platzhalter <code>{text}</code>) anlegen und als Preset speichern. Die <strong>Latenz</strong> verschiebt alle neuen Marker (z. B. Videoverzögerung des Monitors ausgleichen).</p>
+
+      <h2>📥 Import in DaVinci Resolve</h2>
+      <p>Timeline öffnen → im Media Pool Rechtsklick auf die Timeline → <em>Timelines → Import → Timeline Markers from EDL…</em> Die Timeline muss dieselbe Framerate und einen passenden Start-Timecode haben (bei ATEM-ISO-Aufnahmen: Tageszeit-Timecode der Aufnahme).</p>
+
+      <h2>📄 Arbeitsdatei – eine Datei für alle Tabs</h2>
+      <p>Unter den Tabs zeigt eine Leiste die zuletzt bearbeitete <strong>Arbeitsdatei</strong> – egal ob du in EDL Live oder im Player Marker setzt, im Editor arbeitest oder über <strong>Datei öffnen</strong> bzw. per Drag &amp; Drop auf die Leiste eine Datei öffnest (EDL, Audition-CSV, Audacity-TXT, Ardour-Session).</p>
+      <ul>
+        <li>Die anderen Tabs bleiben unverändert. Erst mit <strong>Weiter in</strong> wird die Datei in Player, Editor oder Konverter geladen und der Tab geöffnet.</li>
+        <li>Im Player hebt ein Klick auf das 📄-Feld über der Liste die geladene Datei wieder auf (zurück zu den Markern des Videos).</li>
+        <li>💾 speichert die Arbeitsdatei als EDL, ✕ entfernt sie aus der Leiste.</li>
+      </ul>
+
+      <h2>🎬 EDL Player – Review mit Kommentaren</h2>
+      <ul>
+        <li>Lokale Video-/Audiodateien öffnen oder einen YouTube-Link einfügen. YouTube wird erst nach deiner Zustimmung geladen (Modus <code>youtube-nocookie.com</code>).</li>
+        <li><strong>Start-TC</strong> = Timecode des ersten Frames (Resolve-Timelines meist <code>01:00:00:00</code>).</li>
+        <li><kbd>M</kbd> springt ins Kommentarfeld, <kbd>Enter</kbd> setzt den Marker, <kbd>Leertaste</kbd> Play/Pause, <kbd>←</kbd>/<kbd>→</kbd> ein Frame (lokale Dateien).</li>
+        <li>Kommentare werden pro Quelle lokal gespeichert und lassen sich als EDL exportieren oder an Editor/Konverter senden.</li>
+      </ul>
+
+      <h2>🛠️ EDL Editor – Offset, Framerate, Farben</h2>
+      <ul>
+        <li><strong>Offset</strong>: ±HH:MM:SS:FF oder Frames – gilt für die Auswahl bzw. für alle Einträge.</li>
+        <li><strong>Framerate umrechnen</strong>: behält die Echtzeitposition (z. B. 25 → 23,976 fps).</li>
+        <li><strong>Farben</strong>: auf eine Farbe klicken, um alle Marker dieser Farbe umzufärben; einzelne Farben direkt in der Tabelle.</li>
+        <li><kbd>Strg</kbd>/<kbd>⌘</kbd>+<kbd>Z</kbd> macht Änderungen rückgängig.</li>
+      </ul>
+
+      <h2>🔄 Konverter</h2>
+      <p>Wandelt Marker zwischen Resolve-EDL, Adobe-Audition-Markern, Audacity-Labels, CSV, Final-Cut-Pro-XML und Ardour-Sessions um. Mehrere Dateien werden als ZIP ausgegeben. In Ardour werden Marker in eine bestehende Session eingefügt; vorhandene Marker bleiben erhalten – bitte vorher eine Sicherung der Session anlegen.</p>
+
+      <h2>📡 LTC – Timecode als Audiosignal</h2>
+      <ul>
+        <li><strong>Generator</strong>: erzeugt SMPTE-LTC aus der Uhrzeit (oder frei laufend) für Kameras, Recorder und ATEM-Mischer ohne Timecode-Eingang. Ausgang per Kabel verwenden.</li>
+        <li><strong>Reader</strong>: liest LTC über einen Audio-Eingang, erkennt die Framerate automatisch und zeigt die Abweichung zur Systemzeit.</li>
+        <li><strong>Vergleich A/B</strong>: misst den Versatz zwischen zwei LTC-Quellen in Millisekunden und Frames.</li>
+      </ul>
+
+      <h2>🔐 Datenschutz &amp; lokale Daten</h2>
+      <p>Alle Daten werden nur lokal gespeichert. Mit dem Button unten kannst du alle von der Suite gespeicherten Daten auf diesem Gerät löschen. Details: <a href="../privacy.html" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
+      <button class="btn btn--danger" type="button" id="wipe-de">Alle lokalen Daten löschen</button>
+    </article>
+
+    <!-- ======================= ENGLISH ======================= -->
+    <article class="card prose" data-lang-only="en" hidden>
+      <h1>Help &amp; quick start</h1>
+      <p>The EDL Tool Suite consists of five tools that all run locally on your device. There is no server, no account and no tracking. Data stays in your browser or the app until you delete it.</p>
+
+      <h2>🎛️ EDL Live – markers during production</h2>
+      <ol>
+        <li>Enter a project title (or choose a saved project).</li>
+        <li>Set time zone and frame rate as configured in your switcher or camera. “System time” uses this device's clock incl. daylight saving time.</li>
+        <li>Press the marker buttons during recording – or the keys <kbd>1</kbd>–<kbd>9</kbd>, <kbd>0</kbd>.</li>
+        <li>Export with <strong>Download EDL</strong>.</li>
+      </ol>
+      <p><strong>Edit layout</strong> lets you move or remove buttons, create custom buttons (text, emoji, colour, placeholder <code>{text}</code>) and save presets. <strong>Latency</strong> shifts all new markers (e.g. to compensate monitor delay).</p>
+
+      <h2>📥 Import into DaVinci Resolve</h2>
+      <p>Open the timeline → right-click it in the Media Pool → <em>Timelines → Import → Timeline Markers from EDL…</em> The timeline must use the same frame rate and a matching start timecode (for ATEM ISO recordings: the time-of-day timecode of the recording).</p>
+
+      <h2>📄 Working file – one file for every tab</h2>
+      <p>A bar below the tabs shows the most recently edited <strong>working file</strong> – whether you set markers in EDL Live or the player, work in the editor or open a file via <strong>Open file</strong> or drag &amp; drop onto the bar (EDL, Audition CSV, Audacity TXT, Ardour session).</p>
+      <ul>
+        <li>Other tabs stay unchanged. Only <strong>Continue in</strong> loads the file into the player, editor or converter and opens that tab.</li>
+        <li>In the player, clicking the 📄 field above the list detaches the loaded file again (back to the video's markers).</li>
+        <li>💾 saves the working file as EDL, ✕ removes it from the bar.</li>
+      </ul>
+
+      <h2>🎬 EDL Player – review with comments</h2>
+      <ul>
+        <li>Open local video/audio files or paste a YouTube link. YouTube is only loaded after your consent (<code>youtube-nocookie.com</code> mode).</li>
+        <li><strong>Start TC</strong> = timecode of the first frame (Resolve timelines usually <code>01:00:00:00</code>).</li>
+        <li><kbd>M</kbd> jumps to the comment field, <kbd>Enter</kbd> adds the marker, <kbd>Space</kbd> play/pause, <kbd>←</kbd>/<kbd>→</kbd> one frame (local files).</li>
+        <li>Comments are stored locally per source and can be exported as EDL or sent to the editor/converter.</li>
+      </ul>
+
+      <h2>🛠️ EDL Editor – offset, frame rate, colours</h2>
+      <ul>
+        <li><strong>Offset</strong>: ±HH:MM:SS:FF or frames – applies to the selection or to all entries.</li>
+        <li><strong>Convert frame rate</strong>: keeps the real-time position (e.g. 25 → 23.976 fps).</li>
+        <li><strong>Colours</strong>: click a colour to recolour all markers of that colour; single colours directly in the table.</li>
+        <li><kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>Z</kbd> undoes changes.</li>
+      </ul>
+
+      <h2>🔄 Converter</h2>
+      <p>Converts markers between Resolve EDL, Adobe Audition markers, Audacity labels, CSV, Final Cut Pro XML and Ardour sessions. Multiple files are returned as a ZIP. For Ardour, markers are inserted into an existing session; existing markers are kept – please back up your session first.</p>
+
+      <h2>📡 LTC – timecode as audio</h2>
+      <ul>
+        <li><strong>Generator</strong>: creates SMPTE LTC from the clock (or free-running) for cameras, recorders and ATEM switchers without a timecode input. Use a cable connection.</li>
+        <li><strong>Reader</strong>: reads LTC from an audio input, detects the frame rate automatically and shows the offset to system time.</li>
+        <li><strong>Compare A/B</strong>: measures the offset between two LTC sources in milliseconds and frames.</li>
+      </ul>
+
+      <h2>🔐 Privacy &amp; local data</h2>
+      <p>All data is stored locally only. Use the button below to delete all data stored by the suite on this device. Details: <a href="../privacy.html" target="_blank" rel="noopener">privacy policy</a>.</p>
+      <button class="btn btn--danger" type="button" id="wipe-en">Delete all local data</button>
+    </article>
+
+    <p class="center dim xsmall mt-4" id="version"></p>
+  </main>
+
+  <script src="../assets/js/edl-core.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/tool-help.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <title>Datenschutz · EDL Tool Suite</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="assets/css/suite.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="site">
+  <header class="site-bar">
+    <a class="site-brand" href="index.html"><img src="assets/icons/icon-48.png" alt="" width="28" height="28"> <span>EDL Tool Suite</span></a>
+    <nav class="site-nav">
+      <a href="app.html" data-i18n="site.navApp">Web-App</a>
+      <div class="segmented" role="group" aria-label="Language">
+        <button type="button" data-set-lang="de">DE</button>
+        <button type="button" data-set-lang="en">EN</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page page--narrow">
+    <!-- ======================= DEUTSCH (maßgeblich) ======================= -->
+    <article class="card prose" data-lang-only="de">
+      <h1>Datenschutzerklärung</h1>
+      <p class="muted small">Gilt für die Web-Version (GitHub Pages) sowie die Desktop- und Android-Apps der EDL Tool Suite. Stand: November 2026.</p>
+
+      <h2>1. Verantwortlicher</h2>
+      <p>Julius Köster · Phantomcrew<br>
+        <span class="todo">[Anschrift ergänzen – Pflichtangabe nach Art. 13 Abs. 1 lit. a DSGVO]</span><br>
+        E-Mail: <a href="mailto:julius@phantomcrew.de">julius@phantomcrew.de</a></p>
+
+      <h2>2. Grundsatz: Verarbeitung nur auf deinem Gerät</h2>
+      <p>Alle Werkzeuge (Live-Marker, Player, Editor, Konverter, LTC) laufen vollständig lokal in deinem Browser bzw. in der App. Dateien, Marker, Kommentare, Audiosignale und Einstellungen werden <strong>nicht</strong> an uns oder Dritte übertragen. Wir setzen keine Cookies, kein Tracking, keine Reichweitenmessung, keine Werbung, keine externen Schriftarten und keine Content-Delivery-Networks ein (Datenschutz durch Technikgestaltung und datenschutzfreundliche Voreinstellungen, Art. 25 DSGVO).</p>
+
+      <h2>3. Hosting der Web-Version</h2>
+      <p>Die Web-Version wird über GitHub Pages bereitgestellt (GitHub B.V. / GitHub Inc., ein Unternehmen der Microsoft Corp.). Beim Aufruf verarbeitet GitHub technisch notwendige Verbindungsdaten (insbesondere IP-Adresse, Zeitpunkt, angeforderte Datei, User-Agent) in Server-Logs, um die Seite auszuliefern und die Sicherheit zu gewährleisten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer sicheren, verfügbaren Bereitstellung). Eine Übermittlung in die USA ist möglich; GitHub ist nach dem EU-U.S. Data Privacy Framework zertifiziert. Details: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer" target="_blank">GitHub-Datenschutzerklärung</a>. Wir selbst erhalten keine Logdaten.</p>
+
+      <h2>4. Lokale Speicherung (localStorage)</h2>
+      <p>Damit Projekte, Marker, die geöffnete Arbeitsdatei, Presets, Spracheinstellung und deine YouTube-Einwilligung erhalten bleiben, speichert die Suite diese Daten im lokalen Speicher deines Browsers bzw. der App auf deinem Gerät. Diese Speicherung ist für die von dir ausdrücklich gewünschte Funktion unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG; Art. 6 Abs. 1 lit. b bzw. f DSGVO). Die Daten verlassen dein Gerät nicht. Löschen kannst du sie jederzeit über <em>Hilfe → Alle lokalen Daten löschen</em>, über den Button unten oder über die Browser-Einstellungen.</p>
+      <p>Die Web-Version kann als Progressive Web App offline genutzt werden; dazu werden ausschließlich die Programmdateien der Suite im Browser-Cache abgelegt.</p>
+
+      <h2 id="youtube">5. YouTube-Videos im Player (nur mit Einwilligung)</h2>
+      <p>Wenn du im Player einen YouTube-Link öffnest, wird YouTube erst nach deiner ausdrücklichen Einwilligung geladen (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Dabei wird eine Verbindung zu Servern von Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, Irland) bzw. Google LLC (USA) aufgebaut und u. a. deine IP-Adresse, die aufgerufene Video-ID und technische Browserdaten übertragen. Wir nutzen den erweiterten Datenschutzmodus (<code>youtube-nocookie.com</code>). Google ist nach dem EU-U.S. Data Privacy Framework zertifiziert. Wählst du „Einmal laden“, gilt die Einwilligung nur für die aktuelle Sitzung; „Immer erlauben“ wird lokal gespeichert. Widerruf jederzeit mit Wirkung für die Zukunft:</p>
+      <p><button class="btn btn--sm" type="button" data-revoke="youtube">YouTube-Einwilligung widerrufen</button> <span class="small muted" data-consent-state></span></p>
+      <p>Datenschutzerklärung von Google: <a href="https://policies.google.com/privacy?hl=de" rel="noopener noreferrer" target="_blank">policies.google.com/privacy</a>.</p>
+
+      <h2>6. Mikrofon / Audio-Eingang (LTC-Reader)</h2>
+      <p>Der LTC-Reader benötigt Zugriff auf einen Audio-Eingang. Der Zugriff wird erst angefragt, wenn du „Geräte laden“ oder „Start“ wählst. Das Signal wird ausschließlich lokal in Echtzeit ausgewertet, nicht aufgezeichnet und nicht übertragen. Die Berechtigung kannst du jederzeit in den Browser- bzw. Systemeinstellungen entziehen.</p>
+
+      <h2>7. Desktop- und Android-Apps</h2>
+      <p>Die Apps enthalten keine Telemetrie, keine Absturzberichte an Dritte und keine automatische Update-Prüfung. Netzwerkverbindungen entstehen nur, wenn du YouTube nach Einwilligung nutzt oder einen externen Link öffnest (dieser wird im Standardbrowser geöffnet). Downloads der Apps werden über GitHub Releases bereitgestellt; dabei gilt Abschnitt 3 entsprechend.</p>
+
+      <h2>8. Externe Links</h2>
+      <p>Links zu GitHub, phantomcrew.de, „Buy me a coffee“ und dem Newsletter-Formular (CleverReach) werden erst beim Anklicken in einem neuen Tab geöffnet. Es werden vorab keine Inhalte dieser Anbieter geladen. Für die Verarbeitung dort sind die jeweiligen Anbieter verantwortlich.</p>
+
+      <h2>9. Datensicherheit</h2>
+      <p>Wir setzen technische und organisatorische Maßnahmen nach Art. 32 DSGVO um, u. a. eine strikte Content-Security-Policy, keine Fremd-Skripte, Ausführung ohne Server-Komponente, abgesicherte Desktop-App (Sandbox, Kontext-Isolation, deaktivierte Node-Integration) und eine öffentlich einsehbare Sicherheitsdokumentation inkl. Software-Stückliste (SBOM). Sicherheitslücken bitte vertraulich gemäß <a href="https://github.com/phantomcrew-de/EDL-Tools-for-Live-Video-Production/security/policy" rel="noopener noreferrer" target="_blank">SECURITY.md</a> melden.</p>
+
+      <h2>10. Deine Rechte</h2>
+      <p>Du hast das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20), Widerspruch (Art. 21) und Widerruf erteilter Einwilligungen (Art. 7 Abs. 3 DSGVO). Da wir selbst keine personenbezogenen Daten von dir speichern, liegen die lokal gespeicherten Daten allein in deiner Hand. Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO).</p>
+
+      <p><button class="btn btn--danger btn--sm" type="button" data-wipe>Alle lokalen Daten dieser Suite löschen</button></p>
+    </article>
+
+    <!-- ======================= ENGLISH ======================= -->
+    <article class="card prose" data-lang-only="en" hidden>
+      <h1>Privacy policy</h1>
+      <p class="muted small">Applies to the web version (GitHub Pages) and the desktop and Android apps of the EDL Tool Suite. As of November 2026. The German version is authoritative.</p>
+      <h2>1. Controller</h2>
+      <p>Julius Köster · Phantomcrew<br><span class="todo">[postal address – required by Art. 13(1)(a) GDPR]</span><br>Email: <a href="mailto:julius@phantomcrew.de">julius@phantomcrew.de</a></p>
+      <h2>2. Principle: processing only on your device</h2>
+      <p>All tools run entirely locally in your browser or the app. Files, markers, comments, audio signals and settings are <strong>not</strong> transmitted to us or third parties. We use no cookies, tracking, analytics, advertising, external fonts or CDNs (privacy by design and by default, Art. 25 GDPR).</p>
+      <h2>3. Hosting of the web version</h2>
+      <p>The web version is served via GitHub Pages (GitHub B.V. / GitHub Inc., a Microsoft company). GitHub processes technically necessary connection data (in particular IP address, time, requested file, user agent) in server logs to deliver the site and keep it secure. Legal basis: Art. 6(1)(f) GDPR. Transfers to the USA are possible; GitHub is certified under the EU-U.S. Data Privacy Framework. We do not receive any log data.</p>
+      <h2>4. Local storage</h2>
+      <p>Projects, markers, presets, language and your YouTube consent are stored in your browser's/app's local storage on your device. This is strictly necessary for the functions you request (§ 25(2) no. 2 TDDDG; Art. 6(1)(b)/(f) GDPR). The data never leaves your device. Delete it at any time via <em>Help → Delete all local data</em>, the button below or your browser settings.</p>
+      <h2>5. YouTube videos in the player (consent only)</h2>
+      <p>YouTube is only loaded after your explicit consent (Art. 6(1)(a) GDPR, § 25(1) TDDDG). A connection to Google Ireland Limited / Google LLC (USA) is established and your IP address, video ID and technical browser data are transmitted. The privacy-enhanced mode (<code>youtube-nocookie.com</code>) is used. “Load once” applies to the current session only; “Always allow” is stored locally. You can withdraw consent at any time:</p>
+      <p><button class="btn btn--sm" type="button" data-revoke="youtube">Withdraw YouTube consent</button> <span class="small muted" data-consent-state></span></p>
+      <h2>6. Microphone / audio input (LTC reader)</h2>
+      <p>Access is only requested when you choose “Load devices” or “Start”. The signal is analysed locally in real time, never recorded or transmitted.</p>
+      <h2>7. Desktop and Android apps</h2>
+      <p>No telemetry, no third-party crash reporting, no automatic update checks. Network connections only occur when you use YouTube after consent or open an external link (opened in your default browser).</p>
+      <h2>8. External links</h2>
+      <p>Links to GitHub, phantomcrew.de, “Buy me a coffee” and the newsletter form (CleverReach) only open on click in a new tab; nothing is preloaded.</p>
+      <h2>9. Security</h2>
+      <p>Technical and organisational measures according to Art. 32 GDPR include a strict content security policy, no third-party scripts, no server component, a hardened desktop app (sandbox, context isolation, no Node integration) and public security documentation incl. an SBOM.</p>
+      <h2>10. Your rights</h2>
+      <p>You have the rights under Art. 15–21 GDPR, the right to withdraw consent (Art. 7(3)) and to lodge a complaint with a supervisory authority (Art. 77).</p>
+      <p><button class="btn btn--danger btn--sm" type="button" data-wipe>Delete all local data of this suite</button></p>
+    </article>
+  </main>
+
+  <footer class="page foot">
+    <span>© Phantomcrew</span>
+    <span><a href="index.html">EDL Tool Suite</a> · <a href="https://phantomcrew.de/impressum" rel="noopener" data-i18n="site.imprint">Impressum</a></span>
+  </footer>
+
+  <script src="assets/js/edl-core.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

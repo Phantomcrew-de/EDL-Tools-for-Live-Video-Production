@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob: mediastream:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <title>LTC · EDL Tool Suite</title>
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../assets/css/suite.css">
+</head>
+<body class="tool tool-ltc">
+  <header class="tool-bar standalone-only">
+    <a class="tool-brand" href="../app.html#ltc"><img src="../assets/icons/icon-48.png" alt="" width="24" height="24"> EDL Tool Suite</a>
+    <div class="segmented" role="group" aria-label="Language">
+      <button type="button" data-set-lang="de">DE</button>
+      <button type="button" data-set-lang="en">EN</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="page-head">
+      <div>
+        <h1 class="page-title" data-i18n="ltc.title">SMPTE-LTC</h1>
+        <p class="page-sub" data-i18n="ltc.sub">Linear Timecode als Audiosignal erzeugen, einlesen und zwei Quellen vergleichen.</p>
+      </div>
+      <div class="segmented" role="tablist" aria-label="Mode">
+        <button type="button" role="tab" id="tab-gen" aria-controls="panel-gen" data-mode="gen" data-i18n="ltc.gen">Generator</button>
+        <button type="button" role="tab" id="tab-read" aria-controls="panel-read" data-mode="read" data-i18n="ltc.read">Reader</button>
+        <button type="button" role="tab" id="tab-cmp" aria-controls="panel-cmp" data-mode="cmp" data-i18n="ltc.cmp">Vergleich A/B</button>
+      </div>
+    </div>
+
+    <!-- ================= Generator ================= -->
+    <section id="panel-gen" role="tabpanel" aria-labelledby="tab-gen" class="ltc-panel">
+      <div class="split">
+        <div class="card stack">
+          <div class="tc-display" id="gen-tc">--:--:--:--</div>
+          <div class="row row--between">
+            <span class="badge" id="gen-status"><span class="dot"></span> <span data-i18n="ltc.stopped">gestoppt</span></span>
+            <div class="row">
+              <button class="btn btn--primary" type="button" id="gen-start" data-i18n="ltc.start">Start</button>
+              <button class="btn" type="button" id="gen-stop" disabled data-i18n="ltc.stop">Stopp</button>
+              <button class="btn btn--ghost" type="button" id="gen-resync" data-i18n="ltc.resync">Neu synchronisieren</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="gen-level"><span data-i18n="ltc.level">Pegel</span> <span class="mono" id="gen-level-val">-6 dBFS</span></label>
+            <input type="range" id="gen-level" min="-30" max="0" step="1" value="-6">
+          </div>
+          <p class="notice notice--info" data-i18n="ltc.genNote">Ausgang per Kabel (Kopfhörer/Line-Out) an Kamera, Recorder oder ATEM anschließen. Bluetooth-Kopfhörer sind ungeeignet (Latenz). Lautstärke des Systems voll aufdrehen und Pegel hier anpassen.</p>
+        </div>
+        <div class="card stack">
+          <div class="grid grid-2">
+            <div class="field"><label for="g-fps" data-i18n="ltc.fps">Framerate</label><select class="select" id="g-fps"></select></div>
+            <div class="field"><span class="label" data-i18n="ltc.flags">Flags</span>
+              <div class="row"><label class="check"><input type="checkbox" id="g-df"> DF</label><label class="check"><input type="checkbox" id="g-cf"> CF</label></div>
+            </div>
+            <div class="field"><label for="g-source" data-i18n="ltc.source">Quelle</label>
+              <select class="select" id="g-source">
+                <option value="clock" data-i18n="ltc.srcClock">Uhrzeit (Time of Day)</option>
+                <option value="free" data-i18n="ltc.srcFree">Frei laufend ab Start-TC</option>
+              </select>
+            </div>
+            <div class="field"><label for="g-start" data-i18n="ltc.startTc">Start-TC</label><input class="input input--mono" id="g-start" type="text" value="01:00:00:00" spellcheck="false"></div>
+            <div class="field"><label for="g-tz" data-i18n="ltc.tz">Zeitzone</label><select class="select" id="g-tz"></select></div>
+            <div class="field"><label for="g-ms" data-i18n="ltc.ms">Offset (ms)</label><input class="input input--mono" id="g-ms" type="number" step="5" value="0" min="-10000" max="10000"></div>
+            <div class="field"><label for="g-sync" data-i18n="ltc.sync">Uhr-Nachführung</label>
+              <select class="select" id="g-sync">
+                <option value="frame" data-i18n="ltc.syncFrame">jeder Frame</option>
+                <option value="s0.25">0,25 s</option>
+                <option value="s0.5">0,5 s</option>
+                <option value="s1" selected>1 s</option>
+                <option value="off" data-i18n="ltc.syncOff">aus (frei)</option>
+              </select>
+            </div>
+            <div class="field"><label for="g-out" data-i18n="ltc.out">Ausgang</label>
+              <select class="select" id="g-out">
+                <option value="ch1" data-i18n="ltc.out1">Kanal 1 (links)</option>
+                <option value="ch2" data-i18n="ltc.out2">Kanal 2 (rechts)</option>
+                <option value="both" data-i18n="ltc.out12">Kanal 1 + 2</option>
+                <option value="bothInv" data-i18n="ltc.out12i">1 + 2 invertiert (symmetrisch)</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-2">
+            <div class="field"><label for="g-ub" data-i18n="ltc.ub">User Bits</label>
+              <select class="select" id="g-ub">
+                <option value="off" data-i18n="ltc.ubOff">aus</option>
+                <option value="date" data-i18n="ltc.ubDate">Datum + Zeitzone</option>
+                <option value="sceneTake" data-i18n="ltc.ubScene">Szene / Take</option>
+                <option value="custom" data-i18n="ltc.ubCustom">Eigene (8 Hex)</option>
+              </select>
+            </div>
+            <div class="field" id="g-ub-hex-f" hidden><label for="g-ub-hex">Hex</label><input class="input input--mono" id="g-ub-hex" type="text" maxlength="8" spellcheck="false" placeholder="00000000"></div>
+            <div class="field" id="g-scene-f" hidden><label for="g-scene" data-i18n="ltc.scene">Szene</label><input class="input input--mono" id="g-scene" type="number" min="0" max="999" value="1"></div>
+            <div class="field" id="g-take-f" hidden><label for="g-take" data-i18n="ltc.take">Take</label><input class="input input--mono" id="g-take" type="number" min="0" max="999" value="1"></div>
+          </div>
+          <p class="hint" data-i18n="ltc.hfrNote">48/50/59,94/60 fps werden nach SMPTE ST 12 als 24/25/29,97/30-fps-LTC (Frame-Paare) übertragen.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Reader ================= -->
+    <section id="panel-read" role="tabpanel" aria-labelledby="tab-read" class="ltc-panel" hidden>
+      <div class="split">
+        <div class="card stack">
+          <div class="tc-display" id="r-tc">--:--:--:--</div>
+          <div class="meter" aria-hidden="true"><div class="meter-bar" id="r-meter"></div></div>
+          <div class="grid grid-2 ltc-info">
+            <div><span class="label" data-i18n="ltc.detected">Erkannt</span><div class="mono" id="r-fps">–</div></div>
+            <div><span class="label" data-i18n="ltc.system">Systemzeit</span><div class="mono" id="r-sys">–</div></div>
+            <div><span class="label" data-i18n="ltc.offset">Abweichung zur Systemzeit (Ø 2 s)</span><div class="mono" id="r-offset">–</div></div>
+            <div><span class="label" data-i18n="ltc.ub">User Bits</span><div class="mono" id="r-ub">–</div></div>
+          </div>
+          <p class="hint" data-i18n="ltc.offsetNote">Die Abweichung enthält die Eingangslatenz des Audio-Interfaces (meist 3–20 ms).</p>
+        </div>
+        <div class="card stack">
+          <div class="notice" id="r-permission"><span data-i18n="ltc.micNote">Für das Einlesen wird Zugriff auf einen Audio-Eingang benötigt. Das Signal wird nur lokal ausgewertet und nirgendwohin übertragen.</span></div>
+          <div class="field"><label for="r-dev" data-i18n="ltc.input">Audio-Eingang</label>
+            <div class="row"><select class="select grow" id="r-dev"></select><button class="btn btn--sm" type="button" id="r-devs" data-i18n="ltc.loadDevices">Geräte laden</button></div>
+          </div>
+          <div class="field"><label for="r-ch" data-i18n="ltc.channel">Kanal</label>
+            <select class="select" id="r-ch">
+              <option value="sum" data-i18n="ltc.chSum">L + R</option>
+              <option value="L" data-i18n="ltc.chL">nur links</option>
+              <option value="R" data-i18n="ltc.chR">nur rechts</option>
+              <option value="diff" data-i18n="ltc.chDiff">L − R (symmetrisch)</option>
+            </select>
+          </div>
+          <div class="row">
+            <button class="btn btn--primary" type="button" id="r-start" data-i18n="ltc.start">Start</button>
+            <button class="btn" type="button" id="r-stop" disabled data-i18n="ltc.stop">Stopp</button>
+          </div>
+          <p class="hint" id="r-status"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Compare ================= -->
+    <section id="panel-cmp" role="tabpanel" aria-labelledby="tab-cmp" class="ltc-panel" hidden>
+      <div class="card stack">
+        <div class="grid grid-3 ltc-cmp">
+          <div class="stack-sm">
+            <span class="label">A</span>
+            <div class="tc-display tc-display--sm" id="a-tc">--:--:--:--</div>
+            <div class="meter"><div class="meter-bar" id="a-meter"></div></div>
+            <select class="select" id="a-dev" aria-label="Input A"></select>
+            <select class="select" id="a-ch" aria-label="Channel A">
+              <option value="sum">L + R</option><option value="L">L</option><option value="R">R</option><option value="diff">L − R</option>
+            </select>
+          </div>
+          <div class="stack-sm center ltc-cmp-mid">
+            <span class="label" data-i18n="ltc.diff">Differenz A − B</span>
+            <div class="tc-display" id="ab-ms">– ms</div>
+            <div class="mono muted" id="ab-frames">–</div>
+            <div class="row row--center">
+              <button class="btn btn--primary" type="button" id="c-start" data-i18n="ltc.start">Start</button>
+              <button class="btn" type="button" id="c-stop" disabled data-i18n="ltc.stop">Stopp</button>
+              <button class="btn btn--sm btn--ghost" type="button" id="c-devs" data-i18n="ltc.loadDevices">Geräte laden</button>
+            </div>
+          </div>
+          <div class="stack-sm">
+            <span class="label">B</span>
+            <div class="tc-display tc-display--sm" id="b-tc">--:--:--:--</div>
+            <div class="meter"><div class="meter-bar" id="b-meter"></div></div>
+            <select class="select" id="b-dev" aria-label="Input B"></select>
+            <select class="select" id="b-ch" aria-label="Channel B">
+              <option value="sum">L + R</option><option value="L">L</option><option value="R">R</option><option value="diff">L − R</option>
+            </select>
+          </div>
+        </div>
+        <p class="hint" data-i18n="ltc.cmpNote">Beide Signale werden sample-genau auf derselben Audio-Uhr verglichen. Bei zwei verschiedenen Interfaces kommt deren Latenzunterschied hinzu.</p>
+        <p class="hint" id="c-status"></p>
+      </div>
+    </section>
+
+    <footer class="foot standalone-only">
+      <span>EDL Tool Suite · GPL-3.0</span>
+      <span><a href="../privacy.html" data-i18n="foot.privacy">Datenschutz</a> · <a href="../download.html" data-i18n="foot.apps">Apps</a></span>
+    </footer>
+  </main>
+
+  <script src="../assets/js/edl-core.js"></script>
+  <script src="../assets/js/ltc-core.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/tool-ltc.js"></script>
+</body>
+</html>

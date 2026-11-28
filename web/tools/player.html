@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- YouTube hosts are only contacted after explicit consent (see tool-player.js) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.youtube.com https://s.ytimg.com; style-src 'self'; img-src 'self' data: blob: https://i.ytimg.com; media-src 'self' blob:; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="dark">
+  <title>EDL Player · EDL Tool Suite</title>
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../assets/css/suite.css">
+</head>
+<body class="tool tool-player">
+  <header class="tool-bar standalone-only">
+    <a class="tool-brand" href="../app.html#player"><img src="../assets/icons/icon-48.png" alt="" width="24" height="24"> EDL Tool Suite</a>
+    <div class="segmented" role="group" aria-label="Language">
+      <button type="button" data-set-lang="de">DE</button>
+      <button type="button" data-set-lang="en">EN</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="page-head">
+      <div>
+        <h1 class="page-title" data-i18n="pl.title">Review-Player</h1>
+        <p class="page-sub" data-i18n="pl.sub">Video abspielen, Kommentare an Timecodes setzen, als Marker-EDL exportieren.</p>
+      </div>
+    </div>
+
+    <section class="card">
+      <div class="grid grid-4 player-sources">
+        <div class="field player-yt">
+          <label for="yt-url" data-i18n="pl.yt">YouTube-Link</label>
+          <div class="row">
+            <input class="input grow" id="yt-url" type="url" inputmode="url" autocomplete="off" placeholder="https://youtu.be/…">
+            <button class="btn" type="button" id="yt-add" data-i18n="pl.add">Hinzufügen</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="label" data-i18n="pl.files">Lokale Medien</span>
+          <button class="btn" type="button" id="file-btn" data-i18n="pl.filesBtn">Video/Audio öffnen …</button>
+          <input type="file" id="file-input" accept="video/*,audio/*" multiple hidden>
+        </div>
+        <div class="field">
+          <label for="source" data-i18n="pl.source">Quelle</label>
+          <select class="select" id="source"></select>
+        </div>
+        <div class="grid grid-2">
+          <div class="field">
+            <label for="fps" data-i18n="pl.fps">Framerate</label>
+            <select class="select" id="fps"></select>
+          </div>
+          <div class="field">
+            <label for="start-tc" data-i18n="pl.startTc">Start-TC</label>
+            <input class="input input--mono" id="start-tc" type="text" value="00:00:00:00" spellcheck="false" data-i18n-title="pl.startTcHint">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="split mt-4">
+      <div class="card stack">
+        <div class="player-stage" id="stage">
+          <div id="yt-host" class="player-media" hidden></div>
+          <video id="video" class="player-media" controls playsinline preload="metadata" hidden></video>
+          <div class="player-empty" id="empty">
+            <p class="muted" data-i18n="pl.empty">Datei öffnen, YouTube-Link einfügen oder EDL hierher ziehen.</p>
+          </div>
+          <div class="player-consent" id="consent" hidden>
+            <h2 data-i18n="pl.consentTitle">YouTube-Video laden?</h2>
+            <p data-i18n="pl.consentText">Beim Laden werden Daten (u. a. deine IP-Adresse) an Google/YouTube übertragen. Es wird der datenschutzfreundliche Modus youtube-nocookie.com verwendet.</p>
+            <div class="row">
+              <button class="btn btn--primary" type="button" id="consent-once" data-i18n="pl.consentOnce">Einmal laden</button>
+              <button class="btn" type="button" id="consent-always" data-i18n="pl.consentAlways">Immer erlauben</button>
+              <a class="btn btn--ghost" href="../privacy.html#youtube" target="_blank" rel="noopener" data-i18n="foot.privacy">Datenschutz</a>
+            </div>
+          </div>
+        </div>
+        <div class="row row--between">
+          <div class="tc-display tc-display--sm player-tc" id="tc">00:00:00:00</div>
+          <label class="check"><input type="checkbox" id="autopause" checked> <span data-i18n="pl.autopause">Beim Tippen pausieren</span></label>
+        </div>
+        <form class="row player-add" id="add-form" autocomplete="off">
+          <span id="new-color-slot"></span>
+          <input class="input grow" id="comment" type="text" maxlength="500" data-i18n-placeholder="pl.commentPh">
+          <button class="btn btn--primary" type="submit" data-i18n="pl.addMarker">Marker setzen</button>
+        </form>
+        <p class="hint" data-i18n="pl.keys">Tasten: M = Kommentar, Leertaste = Play/Pause, ←/→ = 1 Frame (lokale Dateien).</p>
+        <p class="notice notice--warn" id="file-warning" hidden data-i18n="pl.fileWarn">YouTube funktioniert nicht, wenn die Seite als Datei (file://) geöffnet ist – bitte die Web-Version oder die App nutzen.</p>
+      </div>
+
+      <div class="card stack player-side">
+        <div class="card-head mb-0">
+          <h2 class="card-title"><span data-i18n="pl.markers">Marker</span> <span class="badge" id="count">0</span> <span class="badge badge--ws" id="ws-name" hidden></span></h2>
+          <div class="row">
+            <button class="btn btn--sm btn--ghost" type="button" id="edl-import" data-i18n="pl.import">EDL importieren</button>
+            <input type="file" id="edl-input" accept=".edl,text/plain" hidden>
+          </div>
+        </div>
+        <ul class="mlist player-list" id="list"></ul>
+        <div class="row row--between" id="export-row">
+          <button class="btn btn--sm btn--danger" type="button" id="clear" data-i18n="pl.clear">Alle löschen</button>
+          <button class="btn btn--primary" type="button" id="export"><span aria-hidden="true">💾</span> <span data-i18n="pl.export">EDL exportieren</span></button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot standalone-only">
+      <span>EDL Tool Suite · GPL-3.0</span>
+      <span><a href="../privacy.html" data-i18n="foot.privacy">Datenschutz</a> · <a href="../download.html" data-i18n="foot.apps">Apps</a></span>
+    </footer>
+  </main>
+
+  <script src="../assets/js/edl-core.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/tool-player.js"></script>
+</body>
+</html>

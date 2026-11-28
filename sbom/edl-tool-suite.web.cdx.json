@@ -1,0 +1,862 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:3957f1b2-9d02-42a7-b7c9-c4e6cfa4811b",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-11-28T23:28:06.395Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "scripts/sbom-web.mjs",
+          "version": "1.0.3"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "bom-ref": "edl-tool-suite",
+      "name": "EDL Tool Suite",
+      "version": "1.0.3",
+      "description": "Live markers, review player, EDL editor, converter and SMPTE LTC tools for live productions and DaVinci Resolve.",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Phantomcrew",
+        "url": [
+          "https://phantomcrew.de"
+        ]
+      },
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/phantomcrew-de/EDL-Tools-for-Live-Video-Production.git"
+        },
+        {
+          "type": "website",
+          "url": "https://phantomcrew-de.github.io/EDL-Tools-for-Live-Video-Production/"
+        }
+      ]
+    },
+    "lifecycles": [
+      {
+        "phase": "build"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "file",
+      "bom-ref": "file:electron/main.js",
+      "name": "electron/main.js",
+      "version": "1.0.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c76a3fecf8c30e375f2373e3213c137a3f4cbd369539ad87614250af2da03436"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:electron/preload.js",
+      "name": "electron/preload.js",
+      "version": "1.0.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9691b023420651cbc0f4c6b9392d5d8f6018c590bf2813d153f35688ef0b6f46"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:web/404.html",
+      "name": "web/404.html",
+      "version": "1.0.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8d2e18a3334339ffa258f4e654fe272028e1142d51e13b7e77ac52bf042ab36b"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:web/EDL_Tabs.html",
+      "name": "web/EDL_Tabs.html",
+      "version": "1.0.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1aa8ddaed096b30c7d806e0b9f9e8e4e5ca62f1ff936a44abde6fcfb2dd264f0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:web/app.html",
+      "name": "web/app.html",
+      "version": "1.0.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b72fd38be29618471205b6df6379719b7055b2e284b58b1988a990e28cf9429a"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:web/assets/css/landing.css",
+      "name": "web/assets/css/landing.css",
+      "version": "1.0.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ef1c5632bb050c08c36a32420977780711d71c8c9a2b57fe94fb530fc49ff8e9"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:web/assets/css/shell.css",
+      "name": "web/assets/css/shell.css",
+      "version": "1.0.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "65a2a5c17e8613df722c857b6b12d0adf12435dbc74b6eef37e3fc3e72322703"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:web/assets/css/site.css",
+      "name": "web/assets/css/site.css",
+      "version": "1.0.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e22ae6eae9d6d017c815e979b552bcef5a46e015b030d05964ef21e6a00c95f0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:web/assets/css/suite.css",
+      "name": "web/assets/css/suite.css",
+      "version": "1.0.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0af7f2c5c8297c4f7693de841df8c14e4811eaa16b281f39ad7568926be783fb"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:web/assets/js/edl-core.js",
+      "name": "web/assets/js/edl-core.js",
+      "version": "1.0.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "166768448f6b5f99757866157889509811b713b5672fa73612124f8c0c9247a0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:web/assets/js/landing.js",
+      "name": "web/assets/js/landing.js",
+      "version": "1.0.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "04131c5812cfe1ca74d235a3b86e2f4a66b41b3cecf97b42906681d0f64b8c4a"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:web/assets/js/ltc-core.js",
+      "name": "web/assets/js/ltc-core.js",
+      "version": "1.0.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b1422982e7141224d0c264932952ea8493f8a966cafd5885801939aa38ea6ac6"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:web/assets/js/ltc-worklet.js",
+      "name": "web/assets/js/ltc-worklet.js",
+      "version": "1.0.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c9ce559800ae4a5efdd4206436fc0ed0bc3afd6a2ea2f4b3c3d514c3c6db76ae"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:web/assets/js/redirect.js",
+      "name": "web/assets/js/redirect.js",
+      "version": "1.0.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ab064bad07784963d415bf77149b2fa7b6fa866c4e95ef9ddef33b26fc3371c2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:web/assets/js/shell.js",
+      "name": "web/assets/js/shell.js",
+      "version": "1.0.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "dd6690f14676c4e63c47004cbd91ede03acc7af8d8c67595ae597ca38dc32f22"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:web/assets/js/site.js",
+      "name": "web/assets/js/site.js",
+      "version": "1.0.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2a559d0afeb8121403a8a8f3a347bf9e254b9c292fde7551d35bfd73bb78a7c3"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:web/assets/js/tool-convert.js",
+      "name": "web/assets/js/tool-convert.js",
+      "version": "1.0.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "41a800c5f98828bed455a7365b0dd7c17a4dc8e50c12e20b35ececc23f198fec"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:web/assets/js/tool-editor.js",
+      "name": "web/assets/js/tool-editor.js",
+      "version": "1.0.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4778beeb26140a5aa7001ce6f37eff19ef66735b67305eb357812307e24cbf1e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:web/assets/js/tool-help.js",
+      "name": "web/assets/js/tool-help.js",
+      "version": "1.0.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "dbbdbbaca762e33dcd1d3d1db98d7fa27914a7ea7c0434c03734cc0b467c33ba"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:web/assets/js/tool-live.js",
+      "name": "web/assets/js/tool-live.js",
+      "version": "1.0.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "57c41d363032bd51ecca9a8651e50b6da8554e205fc038e4b6416c23cd9a7d79"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:web/assets/js/tool-ltc.js",
+      "name": "web/assets/js/tool-ltc.js",
+      "version": "1.0.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "932c12cf81fac6b31f12fd7cf22540355682132410145bf340b5666d4a784c2d"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:web/assets/js/tool-player.js",
+      "name": "web/assets/js/tool-player.js",
+      "version": "1.0.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e9c369a5f19018eeaeaa5bd254bab8b426621f509f1c3d3dd4ed0084e0c582ac"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:web/assets/js/ui.js",
+      "name": "web/assets/js/ui.js",
+      "version": "1.0.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "eb3f87248cd150f8b3530b3c0a42e323695acb5fb9f7e08af92c3ff8ff2b4fef"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:web/download.html",
+      "name": "web/download.html",
+      "version": "1.0.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9f1dd40ad383167b51c64310dbb49eeb60da0c818fecabe45910957a7bb9ccc0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:web/index.html",
+      "name": "web/index.html",
+      "version": "1.0.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1e346fb46a175089e935ce22488bd9d74ddb04b2ee5c4c6dccaa6c69f0904a48"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:web/manifest.webmanifest",
+      "name": "web/manifest.webmanifest",
+      "version": "1.0.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6655f03194defa283f061c2eb1a9f52861da48432112a6284c1227e221e6fbe6"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:web/privacy.html",
+      "name": "web/privacy.html",
+      "version": "1.0.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7201ee043012c7335e222f10356c3d84b1eaed8d243dc35854e0b8e999066946"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:web/sw.js",
+      "name": "web/sw.js",
+      "version": "1.0.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "dca32d1940ca42c3e18ff99bb319986ec837b4135071d550b65726ed373eca86"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:web/tools/convert.html",
+      "name": "web/tools/convert.html",
+      "version": "1.0.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "592d31a489df4e63b536ccdb1adf5689fcbced48ec3a8b81622c34aa8a1966b1"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:web/tools/editor.html",
+      "name": "web/tools/editor.html",
+      "version": "1.0.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d50749da005c2c72d1ab11e87e42c1e888fc53f6e66d615373c6c91f29bbe04a"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:web/tools/help.html",
+      "name": "web/tools/help.html",
+      "version": "1.0.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "27ed4409f0358e7b07d3ca0996532720afe670ee573945a5b7cc5ed23a61150a"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:web/tools/live.html",
+      "name": "web/tools/live.html",
+      "version": "1.0.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0b1de4e1f4915d5f9ee8a82d01dc20e8d7abf13fb8a354f0cdfebd5e7c6d2867"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:web/tools/ltc.html",
+      "name": "web/tools/ltc.html",
+      "version": "1.0.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ecdf575f7459093b6779b51149c8bbb7a249c7d22a919b2574d747fdaef8bc60"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:web/tools/player.html",
+      "name": "web/tools/player.html",
+      "version": "1.0.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "292b26095a776aed3babe4d7df98c8de1b878217ad1ff6089f29b9ee44702e6c"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        }
+      ]
+    },
+    {
+      "type": "framework",
+      "bom-ref": "electron",
+      "name": "electron",
+      "version": "45.4.1",
+      "purl": "pkg:npm/electron@45.4.1",
+      "description": "Desktop runtime (embeds Chromium and Node.js). Exact Chromium/Node versions: see Electron release notes.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "type": "framework",
+      "bom-ref": "capacitor-android",
+      "name": "@capacitor/android",
+      "version": "8.4.0",
+      "purl": "pkg:npm/%40capacitor/android@8.4.0",
+      "description": "Android runtime bridge (uses the Chromium-based Android System WebView).",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "type": "library",
+      "bom-ref": "@capacitor/core",
+      "name": "@capacitor/core",
+      "version": "8.4.0",
+      "purl": "pkg:npm/%40capacitor/core@8.4.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "scope": "required",
+      "description": "Android build only"
+    },
+    {
+      "type": "library",
+      "bom-ref": "@capacitor/filesystem",
+      "name": "@capacitor/filesystem",
+      "version": "8.0.0",
+      "purl": "pkg:npm/%40capacitor/filesystem@8.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "scope": "required",
+      "description": "Android build only"
+    },
+    {
+      "type": "library",
+      "bom-ref": "@capacitor/share",
+      "name": "@capacitor/share",
+      "version": "8.0.0",
+      "purl": "pkg:npm/%40capacitor/share@8.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "scope": "required",
+      "description": "Android build only"
+    }
+  ],
+  "services": [
+    {
+      "bom-ref": "svc-youtube",
+      "name": "YouTube IFrame Player (youtube-nocookie.com)",
+      "provider": {
+        "name": "Google Ireland Limited"
+      },
+      "endpoints": [
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube-nocookie.com/embed/"
+      ],
+      "authenticated": false,
+      "x-trust-boundary": true,
+      "data": [
+        {
+          "flow": "outbound",
+          "classification": "IP address, video ID, user agent (only after explicit consent)"
+        }
+      ],
+      "description": "Optional. Loaded by the review player only after user consent."
+    },
+    {
+      "bom-ref": "svc-github-pages",
+      "name": "GitHub Pages (hosting of the web version)",
+      "provider": {
+        "name": "GitHub B.V. / GitHub Inc."
+      },
+      "endpoints": [
+        "https://phantomcrew-de.github.io/EDL-Tools-for-Live-Video-Production/"
+      ],
+      "authenticated": false,
+      "x-trust-boundary": true,
+      "data": [
+        {
+          "flow": "inbound",
+          "classification": "HTTP request metadata (server logs at GitHub)"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "edl-tool-suite",
+      "dependsOn": [
+        "file:electron/main.js",
+        "file:electron/preload.js",
+        "file:web/404.html",
+        "file:web/EDL_Tabs.html",
+        "file:web/app.html",
+        "file:web/assets/css/landing.css",
+        "file:web/assets/css/shell.css",
+        "file:web/assets/css/site.css",
+        "file:web/assets/css/suite.css",
+        "file:web/assets/js/edl-core.js",
+        "file:web/assets/js/landing.js",
+        "file:web/assets/js/ltc-core.js",
+        "file:web/assets/js/ltc-worklet.js",
+        "file:web/assets/js/redirect.js",
+        "file:web/assets/js/shell.js",
+        "file:web/assets/js/site.js",
+        "file:web/assets/js/tool-convert.js",
+        "file:web/assets/js/tool-editor.js",
+        "file:web/assets/js/tool-help.js",
+        "file:web/assets/js/tool-live.js",
+        "file:web/assets/js/tool-ltc.js",
+        "file:web/assets/js/tool-player.js",
+        "file:web/assets/js/ui.js",
+        "file:web/download.html",
+        "file:web/index.html",
+        "file:web/manifest.webmanifest",
+        "file:web/privacy.html",
+        "file:web/sw.js",
+        "file:web/tools/convert.html",
+        "file:web/tools/editor.html",
+        "file:web/tools/help.html",
+        "file:web/tools/live.html",
+        "file:web/tools/ltc.html",
+        "file:web/tools/player.html"
+      ]
+    }
+  ]
+}

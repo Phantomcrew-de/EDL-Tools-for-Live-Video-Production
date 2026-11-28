@@ -1,0 +1,25 @@
+{
+  "id": "./app.html",
+  "name": "EDL Tool Suite",
+  "short_name": "EDL Suite",
+  "description": "Live markers, review player, EDL editor, converter and LTC tools for live productions and DaVinci Resolve.",
+  "lang": "de",
+  "start_url": "./app.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "background_color": "#050816",
+  "theme_color": "#000436",
+  "categories": ["productivity", "utilities", "photo"],
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "EDL Live", "url": "./app.html#live", "icons": [{ "src": "assets/icons/icon-96.png", "sizes": "96x96" }] },
+    { "name": "EDL Player", "url": "./app.html#player", "icons": [{ "src": "assets/icons/icon-96.png", "sizes": "96x96" }] },
+    { "name": "EDL Editor", "url": "./app.html#editor", "icons": [{ "src": "assets/icons/icon-96.png", "sizes": "96x96" }] },
+    { "name": "LTC", "url": "./app.html#ltc", "icons": [{ "src": "assets/icons/icon-96.png", "sizes": "96x96" }] }
+  ]
+}

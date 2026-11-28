@@ -1,0 +1,9 @@
+node_modules/
+dist/
+release/
+android/
+.DS_Store
+*.log
+*.jks
+*.keystore
+.env*

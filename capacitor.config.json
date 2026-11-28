@@ -1,0 +1,20 @@
+{
+  "appId": "de.phantomcrew.edlsuite",
+  "appName": "EDL Tool Suite",
+  "webDir": "web",
+  "server": {
+    "androidScheme": "https",
+    "hostname": "localhost"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": false,
+    "webContentsDebuggingEnabled": false,
+    "minWebViewVersion": 111,
+    "backgroundColor": "#050816"
+  },
+  "plugins": {
+    "CapacitorHttp": { "enabled": false },
+    "CapacitorCookies": { "enabled": false }
+  }
+}
