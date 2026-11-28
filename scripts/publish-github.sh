@@ -239,7 +239,11 @@ if (( HAVE_GH && WATCH )); then
       ok "Build erfolgreich – Release veröffentlicht"
       gh release view "$TAG" -R "$REPO" --json assets -q '.assets[].name' | sed 's/^/   • /'
     else
-      warn "Build fehlgeschlagen. Log: gh run view $RUN_ID -R $REPO --log-failed"
+      warn "Build fehlgeschlagen – Ende des Fehler-Logs:"
+      LOG="$ROOT/release-failed-$TAG.log"
+      gh run view "$RUN_ID" -R "$REPO" --log-failed > "$LOG" 2>&1 || true
+      grep -v -E '^\S+\s+\S+\s+[0-9T:.-]+Z\s*$' "$LOG" | tail -n 60 | cut -c1-400
+      warn "Komplettes Log gespeichert: $LOG  (bitte bei Rückfragen mitschicken)"
       warn "Nach dem Beheben einfach erneut starten:  ./Publish-GitHub.command --retry"
       exit 1
     fi

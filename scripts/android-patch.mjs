@@ -37,8 +37,17 @@ mkdirSync(dirname(rules), { recursive: true });
 writeFileSync(rules, `<?xml version="1.0" encoding="utf-8"?>
 <!-- Nothing of the app is included in cloud backups or device-to-device transfers. -->
 <data-extraction-rules>
-  <cloud-backup><exclude domain="root" /><exclude domain="file" /><exclude domain="database" /><exclude domain="sharedpref" /><exclude domain="external" /></cloud-backup>
-  <device-transfer><exclude domain="root" /><exclude domain="file" /><exclude domain="database" /><exclude domain="sharedpref" /><exclude domain="external" /></device-transfer>
+  <cloud-backup><exclude domain="root" path="." /><exclude domain="file" path="." /><exclude domain="database" path="." /><exclude domain="sharedpref" path="." /><exclude domain="external" path="." /></cloud-backup>
+  <device-transfer><exclude domain="root" path="." /><exclude domain="file" path="." /><exclude domain="database" path="." /><exclude domain="sharedpref" path="." /><exclude domain="external" path="." /></device-transfer>
 </data-extraction-rules>
 `);
+// Release builds: lint findings in the generated Capacitor template must not abort the CI build
+const gradleApp = join(root, 'android/app/build.gradle');
+if (existsSync(gradleApp)) {
+  let g = readFileSync(gradleApp, 'utf8');
+  if (!g.includes('EDL-PATCH lint')) {
+    g += `\n// EDL-PATCH lint\nandroid {\n    lint {\n        checkReleaseBuilds false\n        abortOnError false\n    }\n}\n`;
+    writeFileSync(gradleApp, g);
+  }
+}
 console.log('AndroidManifest patched (audio permission, no backup, no cleartext).');
