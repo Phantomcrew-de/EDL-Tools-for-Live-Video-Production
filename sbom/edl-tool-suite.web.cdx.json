@@ -1,10 +1,10 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:32d19e57-2528-4345-b1f6-3e08d9816d39",
+  "serialNumber": "urn:uuid:2d6b9a32-0942-44dc-b281-eb5a41282340",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-28T23:43:25.185Z",
+    "timestamp": "2026-11-28T23:46:07.246Z",
     "tools": {
       "components": [
         {
@@ -36,7 +36,7 @@
       "externalReferences": [
         {
           "type": "vcs",
-          "url": "https://github.com/phantomcrew-de/EDL-Tools-for-Live-Video-Production.git"
+          "url": "https://github.com/Phantomcrew-de/EDL-Tools-for-Live-Video-Production.git"
         },
         {
           "type": "website",
@@ -59,7 +59,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "c76a3fecf8c30e375f2373e3213c137a3f4cbd369539ad87614250af2da03436"
+          "content": "fed992ea664317fa74ec07d171676a34164fc992ac67be7ef260aaa68f781322"
         }
       ],
       "licenses": [
@@ -135,7 +135,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "b72fd38be29618471205b6df6379719b7055b2e284b58b1988a990e28cf9429a"
+          "content": "cf80b61ec7baed93164038e97d5f3a216984aceb7d22782e5864a776cb70d8fb"
         }
       ],
       "licenses": [
@@ -344,7 +344,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "2a559d0afeb8121403a8a8f3a347bf9e254b9c292fde7551d35bfd73bb78a7c3"
+          "content": "9c257661e9c33bdcf3da1564886d30272d244dc6b33b9f4d750ce1af0ff4f4d3"
         }
       ],
       "licenses": [
@@ -496,7 +496,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "9f1dd40ad383167b51c64310dbb49eeb60da0c818fecabe45910957a7bb9ccc0"
+          "content": "be38aaea7b3ffe65aa8f2b79d1f87b7b43dc748f0ef8751f8b71dd6556d0894d"
         }
       ],
       "licenses": [
@@ -515,7 +515,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "1e346fb46a175089e935ce22488bd9d74ddb04b2ee5c4c6dccaa6c69f0904a48"
+          "content": "a67d68569eb65864f44d19e20bfb8552feee16452999b727e5751d2d81d08508"
         }
       ],
       "licenses": [
@@ -553,7 +553,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "7201ee043012c7335e222f10356c3d84b1eaed8d243dc35854e0b8e999066946"
+          "content": "81edff10fbb506d136cd688730f31722f1e1f701f94258c9f5f65abcc384ba9e"
         }
       ],
       "licenses": [
@@ -572,7 +572,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "dca32d1940ca42c3e18ff99bb319986ec837b4135071d550b65726ed373eca86"
+          "content": "1794a69608fdfebf960b40175599be9cc36000a692cc19b630ae40a1e120c360"
         }
       ],
       "licenses": [

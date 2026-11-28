@@ -10,7 +10,7 @@
 ## Reporting a vulnerability
 
 Please **do not open a public issue**. Report privately via
-[GitHub Security Advisories](https://github.com/phantomcrew-de/EDL-Tools-for-Live-Video-Production/security/advisories/new)
+[GitHub Security Advisories](https://github.com/Phantomcrew-de/EDL-Tools-for-Live-Video-Production/security/advisories/new)
 or by e-mail to **julius@phantomcrew.de** (subject: `SECURITY EDL Tool Suite`).
 
 Include affected version/platform, steps to reproduce and – if possible – a sample file.

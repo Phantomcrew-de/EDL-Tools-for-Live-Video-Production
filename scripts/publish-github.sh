@@ -13,7 +13,7 @@
 #            bash scripts/publish-github.sh [Optionen]
 #
 #  Optionen: --version 1.0.3        Version/Tag (Standard: Version aus package.json)
-#            --repo owner/name      Standard: phantomcrew-de/EDL-Tools-for-Live-Video-Production
+#            --repo owner/name      Standard: Phantomcrew-de/EDL-Tools-for-Live-Video-Production
 #            --branch main          Ziel-Branch
 #            --message "…"          Commit-Nachricht
 #            --no-release           nur Code hochladen, keinen Tag/Build auslösen
@@ -27,7 +27,7 @@ set -Eeuo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
-REPO="phantomcrew-de/EDL-Tools-for-Live-Video-Production"
+REPO="Phantomcrew-de/EDL-Tools-for-Live-Video-Production"
 BRANCH="main"; VERSION=""; MESSAGE=""; RELEASE=1; WATCH=1; SKIP_TESTS=0; YES=0; RETRY=0
 KEY_DIR="$HOME/.edl-tool-suite"
 
@@ -126,6 +126,8 @@ if [[ ! -d .git ]]; then
   git remote add origin "$REMOTE_URL"
 fi
 git remote get-url origin >/dev/null 2>&1 || git remote add origin "$REMOTE_URL"
+# Repo wurde umbenannt/verschoben → Remote auf die aktuelle Adresse setzen
+[[ "$(git remote get-url origin)" == "$REMOTE_URL" ]] || git remote set-url origin "$REMOTE_URL"
 git config user.name >/dev/null || git config user.name "$( (( HAVE_GH )) && gh api user -q '.name // .login' || echo 'EDL Tool Suite')"
 git config user.email >/dev/null || git config user.email "$( (( HAVE_GH )) && echo "$(gh api user -q .id)+$(gh api user -q .login)@users.noreply.github.com" || echo 'noreply@users.noreply.github.com')"
 git fetch -q origin --tags
@@ -178,7 +180,7 @@ if (( HAVE_GH )); then
   step "Android-Signaturschlüssel"
   if gh secret list -R "$REPO" 2>/dev/null | grep -q '^ANDROID_KEYSTORE_BASE64'; then
     ok "Dauerhafter Schlüssel ist bereits als Secret hinterlegt"
-  elif command -v keytool >/dev/null && keytool -help >/dev/null 2>&1; then
+  elif { for J in /opt/homebrew/opt/openjdk*/bin /usr/local/opt/openjdk*/bin; do [[ -x "$J/keytool" ]] && PATH="$J:$PATH"; done; command -v keytool >/dev/null && keytool -help >/dev/null 2>&1; }; then
     if ask "Dauerhaften Android-Schlüssel anlegen und als GitHub-Secret speichern? (sonst müssen Nutzer bei jedem Update neu installieren)"; then
       mkdir -p "$KEY_DIR" && chmod 700 "$KEY_DIR"
       KS="$KEY_DIR/android-release.jks"
@@ -214,6 +216,7 @@ if (( ! RELEASE )); then
 fi
 
 step "Release $TAG auslösen"
+PUSHED_AT="$(date -u -v-30S +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || date -u +%Y-%m-%dT%H:%M:%SZ)"
 git tag -a "$TAG" -m "EDL Tool Suite $TAG"
 git push origin "$TAG"
 ok "Tag $TAG gepusht → GitHub baut jetzt macOS, Windows, Linux und Android (ca. 15–25 Minuten)"
@@ -224,8 +227,9 @@ PAGES_URL="https://${REPO%%/*}.github.io/${REPO#*/}/download.html"
 if (( HAVE_GH && WATCH )); then
   step "Build verfolgen"
   RUN_ID=""
-  for _ in $(seq 1 30); do
-    RUN_ID="$(gh run list -R "$REPO" --workflow release.yml --event push --limit 5 --json databaseId,headBranch -q ".[] | select(.headBranch==\"$TAG\") | .databaseId" 2>/dev/null | head -n1 || true)"
+  # nur den Lauf, der durch diesen Push entstanden ist (nicht einen älteren, fehlgeschlagenen)
+  for _ in $(seq 1 45); do
+    RUN_ID="$(gh run list -R "$REPO" --workflow release.yml --event push --limit 10 --json databaseId,headBranch,createdAt -q ".[] | select(.headBranch==\"$TAG\" and .createdAt >= \"$PUSHED_AT\") | .databaseId" 2>/dev/null | head -n1 || true)"
     [[ -n "$RUN_ID" ]] && break
     sleep 4
   done

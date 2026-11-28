@@ -98,7 +98,7 @@
   });
 
   /* ---------------- download page ---------------- */
-  const REPO = 'https://github.com/phantomcrew-de/EDL-Tools-for-Live-Video-Production';
+  const REPO = 'https://github.com/Phantomcrew-de/EDL-Tools-for-Live-Video-Production';
   const fileUrl = (name) => `${REPO}/releases/latest/download/${encodeURIComponent(name)}`;
   for (const a of $$('a[data-file]')) { a.href = fileUrl(a.dataset.file); a.rel = 'noopener noreferrer'; }
 

@@ -254,9 +254,9 @@ function buildMenu() {
     {
       role: 'help',
       submenu: [
-        { label: de ? 'Projekt auf GitHub' : 'Project on GitHub', click: () => openExternal('https://github.com/phantomcrew-de/EDL-Tools-for-Live-Video-Production') },
-        { label: de ? 'Neue Version suchen …' : 'Check for new version …', click: () => openExternal('https://github.com/phantomcrew-de/EDL-Tools-for-Live-Video-Production/releases/latest') },
-        { label: de ? 'Sicherheitslücke melden' : 'Report a vulnerability', click: () => openExternal('https://github.com/phantomcrew-de/EDL-Tools-for-Live-Video-Production/security/policy') },
+        { label: de ? 'Projekt auf GitHub' : 'Project on GitHub', click: () => openExternal('https://github.com/Phantomcrew-de/EDL-Tools-for-Live-Video-Production') },
+        { label: de ? 'Neue Version suchen …' : 'Check for new version …', click: () => openExternal('https://github.com/Phantomcrew-de/EDL-Tools-for-Live-Video-Production/releases/latest') },
+        { label: de ? 'Sicherheitslücke melden' : 'Report a vulnerability', click: () => openExternal('https://github.com/Phantomcrew-de/EDL-Tools-for-Live-Video-Production/security/policy') },
         { type: 'separator' },
         { label: `EDL Tool Suite ${app.getVersion()}`, enabled: false }
       ]
