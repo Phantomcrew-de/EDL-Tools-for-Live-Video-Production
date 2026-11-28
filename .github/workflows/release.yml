@@ -33,7 +33,7 @@ jobs:
           APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
           CSC_IDENTITY_AUTO_DISCOVERY: ${{ secrets.CSC_LINK != '' }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: 'release-${{ matrix.os }}', path: 'release/*', if-no-files-found: error }
 
   android:
@@ -81,7 +81,7 @@ jobs:
           } >> "$GITHUB_ENV"
           echo "::warning::No ANDROID_KEYSTORE_BASE64 secret – the APK is signed with a one-time key. Users must uninstall before installing the next version. Run Publish-GitHub.command to set up a permanent key."
       - run: npm run android:apk
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: release-android, path: 'release/*.apk', if-no-files-found: error }
 
   publish:
