@@ -19,6 +19,7 @@
 #            --no-release           nur Code hochladen, keinen Tag/Build auslösen
 #            --no-watch             nicht auf den Build warten
 #            --skip-tests           Tests überspringen (nicht empfohlen)
+#            --retry                fehlgeschlagenes Release derselben Version neu bauen (Tag wird ersetzt)
 #            -y, --yes              keine Rückfragen
 # =============================================================================
 set -Eeuo pipefail
@@ -27,7 +28,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
 REPO="phantomcrew-de/EDL-Tools-for-Live-Video-Production"
-BRANCH="main"; VERSION=""; MESSAGE=""; RELEASE=1; WATCH=1; SKIP_TESTS=0; YES=0
+BRANCH="main"; VERSION=""; MESSAGE=""; RELEASE=1; WATCH=1; SKIP_TESTS=0; YES=0; RETRY=0
 KEY_DIR="$HOME/.edl-tool-suite"
 
 if [[ -t 1 ]]; then B=$'\e[1m'; R=$'\e[31m'; G=$'\e[32m'; Y=$'\e[33m'; C=$'\e[36m'; N=$'\e[0m'; else B=; R=; G=; Y=; C=; N=; fi
@@ -47,6 +48,7 @@ while [[ $# -gt 0 ]]; do
     --no-release) RELEASE=0 ;;
     --no-watch) WATCH=0 ;;
     --skip-tests) SKIP_TESTS=1 ;;
+    --retry) RETRY=1 ;;
     -y|--yes) YES=1 ;;
     -h|--help) sed -n '2,25p' "$0" | sed 's/^#  \{0,1\}//'; exit 0 ;;
     *) die "Unbekannte Option: $1 (siehe --help)" ;;
@@ -136,9 +138,16 @@ if git rev-parse -q --verify "origin/$BRANCH" >/dev/null; then
   fi
 fi
 
-if git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null 2>&1; then
-  (( RELEASE )) && die "Tag $TAG existiert auf GitHub bereits. Neue Version wählen: --version X.Y.Z"
+if git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null 2>&1 && (( RELEASE )); then
+  if (( RETRY )) || ask "Tag $TAG existiert schon (z. B. von einem fehlgeschlagenen Build). Ersetzen und neu bauen?"; then
+    (( HAVE_GH )) && gh release delete "$TAG" -R "$REPO" -y >/dev/null 2>&1 || true
+    git push -q origin ":refs/tags/$TAG"
+    ok "Alter Tag $TAG entfernt"
+  else
+    die "Tag $TAG existiert bereits. Neu bauen mit --retry oder neue Version: --version X.Y.Z"
+  fi
 fi
+git tag -d "$TAG" >/dev/null 2>&1 || true
 
 git add -A
 if git diff --cached --quiet; then
@@ -227,7 +236,7 @@ if (( HAVE_GH && WATCH )); then
       gh release view "$TAG" -R "$REPO" --json assets -q '.assets[].name' | sed 's/^/   • /'
     else
       warn "Build fehlgeschlagen. Log: gh run view $RUN_ID -R $REPO --log-failed"
-      warn "Nach dem Beheben: Tag löschen und neu setzen:  git push --delete origin $TAG && git tag -d $TAG  → Skript erneut starten"
+      warn "Nach dem Beheben einfach erneut starten:  ./Publish-GitHub.command --retry"
       exit 1
     fi
   else

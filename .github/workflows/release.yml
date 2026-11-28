@@ -49,6 +49,8 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '21' }
       - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'   # default 'tools' no longer exists in cmdline-tools 16+
       - run: npm ci
       - run: npm run android:init
       - name: Release keystore (repository secrets)

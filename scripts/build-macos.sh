@@ -109,16 +109,31 @@ fi
 # ---------------------------------------------------------------- macOS
 if (( BUILD_MAC )); then
   step "macOS bauen (${ARCHS[*]})"
-  MAC_ARGS=()
   if [[ -n "${CSC_LINK:-}" ]] || security find-identity -v -p codesigning 2>/dev/null | grep -q "Developer ID Application"; then
     ok "Developer-ID-Zertifikat gefunden → signierter Build"
     [[ -n "${APPLE_ID:-}" && -n "${APPLE_TEAM_ID:-}" ]] && ok "Notarisierung aktiv (APPLE_ID/APPLE_TEAM_ID)" || warn "Ohne APPLE_ID/APPLE_APP_SPECIFIC_PASSWORD/APPLE_TEAM_ID wird nicht notarisiert."
+    npx --no-install electron-builder --mac dmg "${ARCHS[@]}" --publish never
   else
-    warn "Kein Developer-ID-Zertifikat → ad-hoc-Signatur (Gatekeeper-Hinweis beim ersten Start)."
+    warn "Kein Developer-ID-Zertifikat → ad-hoc-Signatur (beim ersten Start: Rechtsklick → Öffnen)."
+    # Leere Secrets aus CI dürfen electron-builder nicht zur Signatur/Notarisierung verleiten
+    unset CSC_LINK CSC_KEY_PASSWORD APPLE_ID APPLE_APP_SPECIFIC_PASSWORD APPLE_TEAM_ID
     export CSC_IDENTITY_AUTO_DISCOVERY=false
-    MAC_ARGS+=(-c.mac.identity=- -c.mac.entitlements=build/entitlements.adhoc.plist -c.mac.entitlementsInherit=build/entitlements.adhoc.plist)
+    for A in "${ARCHS[@]}"; do
+      ARCH="${A#--}"
+      [[ "$ARCH" == "arm64" ]] && APPDIR="dist/mac-arm64" || APPDIR="dist/mac"
+      rm -rf "$APPDIR"
+      step "macOS $ARCH: App-Bundle"
+      npx --no-install electron-builder --mac dir "--$ARCH" -c.mac.identity=null --publish never
+      APP="$(find "$APPDIR" -maxdepth 1 -name '*.app' -print -quit)"
+      [[ -n "$APP" ]] || die "App-Bundle in $APPDIR nicht gefunden."
+      step "macOS $ARCH: ad-hoc signieren"
+      xattr -cr "$APP"
+      codesign --force --deep --sign - --entitlements build/entitlements.adhoc.plist "$APP"
+      codesign --verify --deep --strict --verbose=2 "$APP"
+      step "macOS $ARCH: DMG"
+      npx --no-install electron-builder --mac dmg "--$ARCH" --prepackaged "$APP" -c.mac.identity=null --publish never
+    done
   fi
-  npx --no-install electron-builder --mac dmg "${ARCHS[@]}" "${MAC_ARGS[@]}" --publish never
   ok "macOS fertig"
 fi
 

@@ -107,4 +107,4 @@ npm run sbom           # sbom/edl-tool-suite.web.cdx.json (App-Code mit SHA-256)
 4. stellt GitHub Pages auf „GitHub Actions“ und bietet an, einen dauerhaften Android-Signaturschlüssel anzulegen (`~/.edl-tool-suite/android-release.jks`, Passwort im Schlüsselbund) und als Secret zu hinterlegen,
 5. pusht den Tag `v1.0.3` und verfolgt den Release-Build. Danach funktionieren die Links auf `download.html`.
 
-Optionen: `--no-release` (nur Code hochladen), `--no-watch`, `--repo owner/name`, `--yes`. Ist ein Build fehlgeschlagen: Tag löschen (`git push --delete origin v1.0.3 && git tag -d v1.0.3`) und das Skript erneut starten.
+Optionen: `--no-release` (nur Code hochladen), `--no-watch`, `--repo owner/name`, `--yes`. Ist ein Build fehlgeschlagen: `./Publish-GitHub.command --retry` – der Tag wird ersetzt und neu gebaut.
