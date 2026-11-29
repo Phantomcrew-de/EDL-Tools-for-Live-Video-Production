@@ -108,3 +108,15 @@ npm run sbom           # sbom/edl-tool-suite.web.cdx.json (App-Code mit SHA-256)
 5. pusht den Tag `v1.0.3` und verfolgt den Release-Build. Danach funktionieren die Links auf `download.html`.
 
 Optionen: `--no-release` (nur Code hochladen), `--no-watch`, `--repo owner/name`, `--yes`. Ist ein Build fehlgeschlagen: `./Publish-GitHub.command --retry` – der Tag wird ersetzt und neu gebaut.
+
+## GitHub aufräumen & absichern (macOS)
+
+`GitHub-Aufraeumen.command`: schließt offene Dependabot-PRs samt Branches, schützt `main` (kein Löschen/Force-Push, CI „test“ muss grün sein – Admins dürfen direkt pushen) und die Release-Tags `v*` per Ruleset und aktiviert Dependabot-Warnungen, private Sicherheitsmeldungen und Secret-Scanning. Mehrfach ausführbar; `--dry-run` zeigt nur an.
+
+## Web-Version auf eigenem Webspace (SFTP/FTPS)
+
+`npm run build:web` erzeugt `dist-web/htdocs/` (hochzuladender Inhalt inkl. `.htaccess` mit Sicherheits-Headern) und `release/EDL-Tool-Suite-Web-<version>.zip` (auch im GitHub-Release). `Upload-FTP.command` baut und lädt per SFTP oder FTPS mit Zertifikats-/Host-Key-Prüfung hoch (lftp); unverschlüsseltes FTP wird verweigert, das Passwort nur abgefragt oder im Schlüsselbund gehalten.
+
+## GitHub Pages reparieren
+
+`Pages-Reparieren.command`: stellt Pages auf „GitHub Actions“, gibt `main` für die Umgebung `github-pages` frei, lädt den Pages-Workflow hoch (getrennte Jobs build → deploy, Deployment bei jedem Push auf `main`) und verfolgt das Deployment. Bei Fehlern landet das komplette Log in `pages-failed.log`.

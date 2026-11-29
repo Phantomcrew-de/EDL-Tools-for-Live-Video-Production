@@ -45,7 +45,8 @@
     "android:apk": "npm run android:sync && node scripts/android-build.mjs && node scripts/collect-artifacts.mjs",
     "sbom": "node scripts/sbom-web.mjs && cyclonedx-npm --output-format JSON --output-file sbom/edl-tool-suite.npm.cdx.json --spec-version 1.6",
     "audit": "npm audit --audit-level=moderate",
-    "sbom:web": "node scripts/sbom-web.mjs"
+    "sbom:web": "node scripts/sbom-web.mjs",
+    "build:web": "node scripts/build-web-package.mjs"
   },
   "devDependencies": {
     "@capacitor/android": "^8.4.0",
