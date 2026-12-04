@@ -1,7 +1,7 @@
 {
   "name": "edl-tool-suite",
   "productName": "EDL Tool Suite",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Live markers, review player, EDL editor, converter and SMPTE LTC tools for live productions and DaVinci Resolve.",
   "homepage": "https://phantomcrew-de.github.io/EDL-Tools-for-Live-Video-Production/",
   "repository": {
@@ -54,7 +54,7 @@
     "@capacitor/core": "^8.4.0",
     "@capacitor/filesystem": "^8.0.0",
     "@capacitor/share": "^8.0.0",
-    "@cyclonedx/cyclonedx-npm": "^4.0.0",
+    "@cyclonedx/cyclonedx-npm": "^7.0.1",
     "cross-env": "^10.0.0",
     "electron": "^45.4.1",
     "electron-builder": "^26.15.6",
@@ -137,6 +137,7 @@
     "publish": null
   },
   "overrides": {
-    "tar": "^8.1.2"
+    "tar": "^8.1.2",
+    "minimatch": "^11.0.10"
   }
 }

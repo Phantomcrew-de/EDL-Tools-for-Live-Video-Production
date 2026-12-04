@@ -496,7 +496,7 @@
   }
 
   global.UI = Object.freeze({
-    VERSION: '1.0.4',
+    VERSION: '1.0.5',
     $, $$, h, clear, appendAll,
     Platform, store, t, addStrings, applyI18n, setLang, getLang, onLang, bindLangButtons,
     toast, ask, confirm: confirmDialog, colorPalette, closePalette, swatchButton,
