@@ -1,7 +1,7 @@
 {
   "name": "edl-tool-suite",
   "productName": "EDL Tool Suite",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Live markers, review player, EDL editor, converter and SMPTE LTC tools for live productions and DaVinci Resolve.",
   "homepage": "https://phantomcrew-de.github.io/EDL-Tools-for-Live-Video-Production/",
   "repository": {
@@ -135,5 +135,8 @@
       "maintainer": "Phantomcrew <julius@phantomcrew.de>"
     },
     "publish": null
+  },
+  "overrides": {
+    "tar": "^8.1.2"
   }
 }
