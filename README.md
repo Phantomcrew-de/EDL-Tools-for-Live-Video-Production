@@ -232,6 +232,7 @@ One-click builds: on a Mac double-click `Build-macOS.command`, on Windows `Build
 * No third-party scripts, fonts or CDNs; strict Content Security Policy
 * YouTube and newsletter load only after a click (two-click consent)
 * Sandboxed Electron app, microphone only on demand, one-click deletion of local data
+* Desktop app checks GitHub Releases at startup and offers download, remind later or skip this version
 * Reviewed against OWASP Top 10, OWASP ASVS, NIST SSDF and GDPR Art. 25 / 32 – see [SECURITY-REVIEW](docs/SECURITY-REVIEW.md) and [DATENSCHUTZ](docs/DATENSCHUTZ.md)
 * Every release ships with SHA-256 checksums and a CycloneDX SBOM
 
@@ -248,7 +249,7 @@ Found a vulnerability? Please report it privately – see [SECURITY.md](SECURITY
 * 🔄 **Converter:** Audition, Audacity, CSV, Final Cut Pro XML, Ardour – batch to ZIP.
 * 📡 **LTC:** generator & reader now part of the suite, drop frame and high frame rates.
 * 🐞 **Fixes:** invalid frame numbers in Live, fixed 30 fps in the Player, wrong comments after deleting in the Offset Editor, LTC timing at 29.97/23.976 fps and more.
-* 🔒 **Security & privacy:** no external resources, consent for YouTube, security review and SBOM.
+* 🔒 **Security & privacy:** consent for YouTube, optional GitHub release checks in the desktop app, security review and SBOM.
 
 > Full list: [CHANGELOG.md](CHANGELOG.md)
 

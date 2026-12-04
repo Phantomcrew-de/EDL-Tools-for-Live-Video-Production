@@ -32,7 +32,7 @@ Der Betreiber (Phantomcrew) erhält **keine** personenbezogenen Daten. Eine Date
 
 ## 3. Art. 25 – Datenschutz durch Technikgestaltung und datenschutzfreundliche Voreinstellungen
 
-- **Lokale Verarbeitung als Architekturprinzip**: keine Server-Komponente, kein Konto, keine Telemetrie, keine Update-Pings.
+- **Lokale Verarbeitung als Architekturprinzip**: keine Server-Komponente, kein Konto und keine Telemetrie. Die Electron-Desktop-App fragt beim Start optional GitHub Releases nach einer neueren Version ab; dabei fällt die übliche IP-Adresse als Verbindungsdatum an, aber keine Projekt- oder Nutzungsdaten. Offline bleibt die App nutzbar und zeigt keinen Update-Hinweis.
 - **Voreinstellungen**: YouTube aus bis zur Einwilligung („Einmal laden“ ohne Speicherung als Standardoption), Mikrofon aus, keine Cookies.
 - **Datenminimierung**: Share-Links ohne Inhaltsdaten; Android-Backups (`allowBackup=false`, `dataExtractionRules`) deaktiviert, damit Projekte nicht ungefragt in Cloud-Backups landen; Windows-Deinstallation entfernt App-Daten (`deleteAppDataOnUninstall`).
 - **Transparenz & Kontrolle**: Datenschutzerklärung in der App verlinkt; Löschen & Widerruf mit einem Klick.
@@ -53,4 +53,4 @@ Der Betreiber (Phantomcrew) erhält **keine** personenbezogenen Daten. Eine Date
 1. **Anschrift des Verantwortlichen** in `web/privacy.html` eintragen (Art. 13 Abs. 1 lit. a DSGVO) – Platzhalter ist gelb markiert.
 2. **Impressum** (§ 5 DDG): Die Seiten verlinken auf `https://phantomcrew.de/impressum` – bitte prüfen, ob die URL stimmt.
 3. Bei Wechsel des Hostings (z. B. eigene Domain) Abschnitt 3 der Datenschutzerklärung anpassen.
-4. Bei späterer Einführung von Auto-Updates oder Fehlerberichten: vorher Einwilligung/Opt-in und Erklärung ergänzen.
+4. Bei Änderungen am Update-Check oder einer Einführung von Fehlerberichten: Datenschutzhinweise aktuell halten.

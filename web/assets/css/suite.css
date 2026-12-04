@@ -379,11 +379,25 @@ dialog.dialog {
   background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--r-lg);
   box-shadow: var(--shadow-3);
 }
+dialog.update-dialog { width: min(620px, calc(100vw - 32px)); }
 dialog.dialog::backdrop { background: rgba(2, 4, 14, 0.7); backdrop-filter: blur(4px); }
 .dialog-body { padding: var(--sp-4); display: grid; gap: var(--sp-3); }
 .dialog-title { margin: 0; font-size: var(--fs-lg); }
 .dialog-text { margin: 0; color: var(--text-muted); font-size: var(--fs-sm); white-space: pre-line; }
 .dialog-actions { display: flex; justify-content: flex-end; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--border); }
+.update-versions, .update-links { margin: 0; font-size: var(--fs-sm); line-height: 1.65; }
+.update-repo-link { color: #9ab8ff; overflow-wrap: anywhere; }
+.update-repo-link:hover { color: #c4d5ff; }
+.update-extra { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); }
+.update-bmc {
+  display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem;
+  border: 1px solid #fff; border-radius: 10px; background: #0c1d41; color: #fff;
+  font-size: var(--fs-sm); font-weight: 600; text-decoration: none;
+}
+.update-bmc:hover { background: #13285a; }
+.update-bmc-icon { font-size: 1.25rem; }
+.update-actions { flex-wrap: wrap; }
+.update-actions button:disabled { opacity: 0.65; cursor: wait; }
 
 /* ---------- Toast ------------------------------------------------------- */
 

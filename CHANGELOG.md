@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased / Unveröffentlicht — 2026-12-04
+
+### Sicherheit / Security
+- **DE:** Wir haben technische Komponenten aktualisiert, die beim Erstellen und Verpacken der App verwendet werden. Damit sind bekannte Sicherheitslücken geschlossen – unter anderem beim Verarbeiten von Paket- und Archivdateien. An Bedienung und Funktionen ändert sich nichts; die geprüften App-Funktionen laufen weiterhin wie erwartet.
+- **EN:** We updated technical components used to build and package the app. This closes known security vulnerabilities, including issues related to handling package and archive files. The app’s features and controls are unchanged, and the checked app functions continue to work as expected.
+
 ## 1.0.3 – 2026-11-29
 
 ### Neu

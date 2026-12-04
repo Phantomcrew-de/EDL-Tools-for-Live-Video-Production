@@ -34,11 +34,11 @@ Weitere behobene Fehler (nicht sicherheitsrelevant) stehen im [CHANGELOG](../CHA
 | A01 Broken Access Control | Keine Server-Ressourcen. Origin-geprüftes Messaging (S4). Electron: Navigation & `window.open` gesperrt, Permission-Handler (nur Audio-Eingang, Zwischenablage, Vollbild), `app://`-Protokoll mit Pfad-Traversal-Schutz. |
 | A02 Security Misconfiguration | CSP, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, COOP (Desktop-Header), keine Debug-Tools im Release, Android ohne Cleartext, ohne Backup, WebView-Debugging aus. |
 | A03 Software Supply Chain Failures | Keine Laufzeit-Abhängigkeiten im Web-Code; Build-Tools über `package-lock.json` + `npm ci`; Dependabot; `npm audit` in CI; SBOM (CycloneDX 1.6) + SHA-256-Prüfsummen + Build-Provenance-Attestation (SLSA) je Release. |
-| A04 Cryptographic Failures | Keine Kryptografie/Geheimnisse im Produkt. Electron-Fuse `enableCookieEncryption`. Transport ausschließlich HTTPS (GitHub Pages, YouTube). |
+| A04 Cryptographic Failures | Keine Geheimnisse im Produkt. Electron-Fuse `enableCookieEncryption`. Netzwerkverbindungen nutzen HTTPS (GitHub Releases, GitHub Pages, YouTube). |
 | A05 Injection | XSS-Senken eliminiert und per Gate verboten (S1), CSV/XML-Escaping (S6, S7), kein `eval`/`new Function`. |
 | A06 Insecure Design | Datenminimierung (keine Marker in Share-Links), Einwilligung vor YouTube, Mikrofon erst auf Nutzeraktion, lokale Datenlöschung per Knopf. |
 | A07 Authentication Failures | Nicht anwendbar (keine Konten). |
-| A08 Software or Data Integrity Failures | ASAR-Integritätsprüfung + `onlyLoadAppFromAsar` (Desktop), signierbare Builds (macOS/Windows/Android), Prüfsummen, Attestation. Keine Auto-Updates aus unsicheren Quellen. |
+| A08 Software or Data Integrity Failures | ASAR-Integritätsprüfung + `onlyLoadAppFromAsar` (Desktop), signierbare Builds (macOS/Windows/Android), Prüfsummen, Attestation. Updates werden ausschließlich über HTTPS vom fest konfigurierten GitHub-Release-Repository bezogen und nach Nutzeraktion gestartet. |
 | A09 Logging & Alerting Failures | Client-only ohne Telemetrie (bewusst, DSGVO). Sicherheitsmeldungen über SECURITY.md / GitHub Private Advisories. |
 | A10 Mishandling of Exceptional Conditions | Größen-/Anzahlgrenzen, defensives Parsen, Fehler als Toast statt Abbruch, `try/catch` um Storage/Audio/Clipboard, Fallback ScriptProcessor wenn AudioWorklet fehlt. |
 
@@ -76,7 +76,7 @@ Nicht anwendbar sind die Kapitel zu Authentifizierung, Sitzungen, Autorisierung 
 | Navigation / neue Fenster | `will-navigate`, `will-redirect`, `setWindowOpenHandler` → nur HTTPS-Allow-List im Systembrowser |
 | `<webview>` | deaktiviert + `will-attach-webview` blockiert |
 | Berechtigungen | Request- und Check-Handler: nur Mikrofon (kein Video), Zwischenablage, Vollbild; HID/Serial/USB abgelehnt; macOS-Mikrofondialog |
-| Netzwerk | `onBeforeRequest` erlaubt nur YouTube/Google-Hosts (nach Einwilligung erreichbar), alles andere wird blockiert |
+| Netzwerk | Im Renderer erlaubt `onBeforeRequest` nur YouTube/Google-Hosts (nach Einwilligung erreichbar); der Hauptprozess fragt beim Start optional GitHub Releases ab und lädt ausschließlich fest benannte Release-Artefakte über HTTPS herunter |
 | Fuses | `runAsNode`, `NODE_OPTIONS`, `--inspect` aus; ASAR-Integrität, `onlyLoadAppFromAsar`, Cookie-Verschlüsselung an; kein `file://`-Sonderrecht |
 | Aktuelle Electron-Version | Electron 45 (unterstützte Linie), Dependabot-Gruppe `electron` |
 | macOS Hardened Runtime | Entitlements nur JIT + Audio-Input |
@@ -106,7 +106,7 @@ Nicht anwendbar sind die Kapitel zu Authentifizierung, Sitzungen, Autorisierung 
 | R1 | **Unsignierte Builds** (macOS Gatekeeper / Windows SmartScreen Warnungen; Integrität nur über Prüfsummen). | Apple Developer ID + Notarisierung und ein Windows-Code-Signing-Zertifikat (z. B. Azure Trusted Signing) als Secrets hinterlegen – die Workflows sind vorbereitet. Android-Keystore sicher verwahren. |
 | R2 | GitHub Pages erlaubt keine eigenen HTTP-Header (`frame-ancestors`, `nosniff`, HSTS-Preload). | Für die Web-Version optional ein eigenes Hosting/Proxy (z. B. Cloudflare Pages) mit Header-Datei; Clickjacking-Risiko ist gering (keine zustandsändernden Server-Aktionen). |
 | R3 | YouTube-Player lädt nach Einwilligung Code von Google. | Bleibt per CSP auf die Player-Seite beschränkt; Einwilligung widerrufbar. |
-| R4 | Kein Auto-Update → Nutzer könnten veraltete Electron-Versionen behalten. | Release-Hinweis in der App-Hilfe („Neue Version suchen …“); optional später `electron-updater` mit signierten Updates. |
+| R4 | Updates müssen manuell installiert werden. | Die Desktop-App prüft beim Start den neuesten GitHub-Release-Tag, zeigt installierte und neue Version an und lädt nach Nutzerklick das passende Paket herunter. Installation wird durch den jeweiligen System-Installer abgeschlossen. |
 | R5 | GitHub Actions über Versions-Tags statt Commit-SHA eingebunden. | Actions auf Commit-SHAs pinnen (Dependabot aktualisiert diese weiterhin). |
 | R6 | Die Electron-/Android-Builds konnten in der Prüfumgebung mangels Netzwerk nicht ausgeführt werden. | Ersten Build lokal bzw. über den Release-Workflow durchführen und die Smoke-Tests gegen `app://suite` wiederholen. |
 

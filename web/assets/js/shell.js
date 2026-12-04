@@ -44,6 +44,70 @@
   let current = null;
   let ws = Suite.sanitizeDoc(store.get('workspace', null)); // persisted locally only
   let rev = ws ? ws.rev || 1 : 0; // revision counter of the bar's file
+  let activeUpdateTag = '';
+
+  function showUpdateDialog(info) {
+    const native = window.edlNative;
+    if (!native || native.platform !== 'electron' || !info || !/^v\d+\.\d+\.\d+(?:[-+][\w.-]+)?$/.test(info.latestTag || '') || activeUpdateTag === info.latestTag) return;
+    activeUpdateTag = info.latestTag;
+    const de = UI.getLang() === 'de';
+    const title = h('h2.dialog-title', { id: 'update-title' }, de ? 'Neue Version verfügbar' : 'New version available');
+    const summary = h('p.dialog-text', de
+      ? 'Eine neue Version der EDL Tool Suite wurde gefunden.'
+      : 'A new version of EDL Tool Suite is available.');
+    const versions = h('p.update-versions',
+      h('span', de ? 'Installierte Version: ' : 'Installed version: '),
+      h('strong', String(info.currentVersion)),
+      h('br'),
+      h('span', de ? 'Neuer Release-Tag: ' : 'New release tag: '),
+      h('strong', String(info.latestTag)));
+    const repoLink = h('a.update-repo-link', {
+      href: 'https://github.com/Phantomcrew-de/EDL-Tools-for-Live-Video-Production',
+      target: '_blank', rel: 'noopener noreferrer'
+    }, 'Phantomcrew-de/EDL-Tools-for-Live-Video-Production');
+    const repo = h('p.update-links', h('span', de ? 'GitHub-Repository: ' : 'GitHub repository: '), repoLink);
+    const coffee = h('a.update-bmc', {
+      href: 'https://www.buymeacoffee.com/phantomcrew', target: '_blank', rel: 'noopener noreferrer'
+    }, h('span.update-bmc-icon', { 'aria-hidden': 'true' }, '☕'), h('span', 'Buy me a coffee'));
+    const links = h('div.update-extra', repo, coffee);
+    const actions = h('div.dialog-actions.update-actions');
+    const later = h('button.btn.btn--ghost', { type: 'button' }, de ? 'Nächstes Mal' : 'Remind me later');
+    const skip = h('button.btn.btn--ghost', { type: 'button' }, de ? 'Überspringen' : 'Skip this version');
+    const update = h('button.btn.btn--primary', { type: 'button' }, de ? 'Update herunterladen' : 'Download update');
+    actions.append(later, skip, update);
+    const body = h('div.dialog-body', title, summary, versions, links);
+    const dlg = h('dialog.dialog.update-dialog', { 'aria-labelledby': 'update-title' }, body, actions);
+    let busy = false;
+    async function respond(action) {
+      if (busy) return;
+      busy = true;
+      [later, skip, update].forEach((button) => { button.disabled = true; });
+      if (action === 'update') update.textContent = de ? 'Download läuft …' : 'Downloading …';
+      try {
+        const result = await native.updateAction(action);
+        dlg.close();
+        activeUpdateTag = '';
+        if (action === 'update') toast(de ? 'Update heruntergeladen und geöffnet.' : 'Update downloaded and opened.', 'info', 5000);
+      } catch (error) {
+        busy = false;
+        [later, skip, update].forEach((button) => { button.disabled = false; });
+        update.textContent = de ? 'Erneut versuchen' : 'Try again';
+        toast(error && error.message ? error.message : (de ? 'Update fehlgeschlagen.' : 'Update failed.'), 'error', 6000);
+      }
+    }
+    later.addEventListener('click', () => respond('later'));
+    skip.addEventListener('click', () => respond('skip'));
+    update.addEventListener('click', () => respond('update'));
+    dlg.addEventListener('cancel', (event) => { event.preventDefault(); respond('later'); });
+    document.body.appendChild(dlg);
+    dlg.showModal();
+    update.focus();
+  }
+
+  if (window.edlNative && window.edlNative.platform === 'electron') {
+    window.edlNative.onUpdateAvailable(showUpdateDialog);
+    window.edlNative.getUpdateInfo().then(showUpdateDialog).catch(() => {});
+  }
 
   /* ================================================================== */
   /* Routing & iframes                                                   */

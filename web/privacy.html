@@ -53,7 +53,7 @@
       <p>Der LTC-Reader benötigt Zugriff auf einen Audio-Eingang. Der Zugriff wird erst angefragt, wenn du „Geräte laden“ oder „Start“ wählst. Das Signal wird ausschließlich lokal in Echtzeit ausgewertet, nicht aufgezeichnet und nicht übertragen. Die Berechtigung kannst du jederzeit in den Browser- bzw. Systemeinstellungen entziehen.</p>
 
       <h2>7. Desktop- und Android-Apps</h2>
-      <p>Die Apps enthalten keine Telemetrie, keine Absturzberichte an Dritte und keine automatische Update-Prüfung. Netzwerkverbindungen entstehen nur, wenn du YouTube nach Einwilligung nutzt oder einen externen Link öffnest (dieser wird im Standardbrowser geöffnet). Downloads der Apps werden über GitHub Releases bereitgestellt; dabei gilt Abschnitt 3 entsprechend.</p>
+      <p>Die Apps enthalten keine Telemetrie und senden keine Absturzberichte an Dritte. Die Electron-Desktop-App fragt beim Start optional die öffentlichen GitHub-Releases nach einer neueren Version ab. Dabei erhält GitHub die üblichen Verbindungsdaten, insbesondere deine IP-Adresse; Projekt- oder Nutzungsdaten werden nicht übertragen. Ohne Internetverbindung erscheint kein Update-Hinweis und die App bleibt offline nutzbar. Andere Netzwerkverbindungen entstehen, wenn du YouTube nach Einwilligung nutzt oder einen externen Link öffnest (dieser wird im Standardbrowser geöffnet).</p>
 
       <h2>8. Externe Links</h2>
       <p>Links zu GitHub, phantomcrew.de, „Buy me a coffee“ und dem Newsletter-Formular (CleverReach) werden erst beim Anklicken in einem neuen Tab geöffnet. Es werden vorab keine Inhalte dieser Anbieter geladen. Für die Verarbeitung dort sind die jeweiligen Anbieter verantwortlich.</p>
@@ -85,7 +85,7 @@
       <h2>6. Microphone / audio input (LTC reader)</h2>
       <p>Access is only requested when you choose “Load devices” or “Start”. The signal is analysed locally in real time, never recorded or transmitted.</p>
       <h2>7. Desktop and Android apps</h2>
-      <p>No telemetry, no third-party crash reporting, no automatic update checks. Network connections only occur when you use YouTube after consent or open an external link (opened in your default browser).</p>
+      <p>No telemetry or third-party crash reporting. The Electron desktop app optionally checks the public GitHub releases for a newer version at startup. GitHub receives standard connection data, especially your IP address; no project or usage data is sent. Without an internet connection no update notice appears and the app remains usable offline. Other network connections occur when you use YouTube after consent or open an external link (opened in your default browser).</p>
       <h2>8. External links</h2>
       <p>Links to GitHub, phantomcrew.de, “Buy me a coffee” and the newsletter form (CleverReach) only open on click in a new tab; nothing is preloaded.</p>
       <h2>9. Security</h2>

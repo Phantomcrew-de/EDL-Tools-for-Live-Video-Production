@@ -3,7 +3,7 @@
 #  EDL Tool Suite – auf GitHub veröffentlichen (macOS)
 #
 #  1. prüft Werkzeuge & Anmeldung (git, Node, GitHub CLI „gh“)
-#  2. setzt die Version (Standard: aus package.json) und testet
+#  2. erkennt den neuesten GitHub-Release-Tag, schlägt die nächste Version vor und testet
 #  3. lädt den Code nach GitHub (main) – funktioniert auch, wenn der Ordner aus einem ZIP stammt
 #  4. richtet GitHub Pages (Web-Version) und optional einen dauerhaften Android-Signaturschlüssel ein
 #  5. erstellt den Tag vX.Y.Z → GitHub baut macOS, Windows, Linux und Android und veröffentlicht
@@ -12,7 +12,7 @@
 #  Aufruf:   ./Publish-GitHub.command                (Doppelklick im Finder)
 #            bash scripts/publish-github.sh [Optionen]
 #
-#  Optionen: --version 1.0.3        Version/Tag (Standard: Version aus package.json)
+#  Optionen: --version 1.0.3        Version/Tag explizit setzen (Standard: Vorschlag aus letztem Release)
 #            --repo owner/name      Standard: Phantomcrew-de/EDL-Tools-for-Live-Video-Production
 #            --branch main          Ziel-Branch
 #            --message "…"          Commit-Nachricht
@@ -90,8 +90,45 @@ fi
 
 # ------------------------------------------------------------------ Version
 CURRENT="$(node -p "require('./package.json').version")"
-VERSION="${VERSION:-$CURRENT}"
-[[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || die "Ungültige Version: $VERSION (erwartet z. B. 1.0.3)"
+[[ "$CURRENT" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || die "Ungültige Version in package.json: $CURRENT"
+LATEST_TAG=""
+if (( HAVE_GH )); then
+  LATEST_TAG="$(gh api "repos/$REPO/releases/latest" -q .tag_name 2>/dev/null || true)"
+fi
+if [[ -z "$LATEST_TAG" ]] && command -v curl >/dev/null 2>&1; then
+  LATEST_TAG="$(curl --fail --silent --show-error --location --max-time 12 \
+    -H 'Accept: application/vnd.github+json' -H 'User-Agent: EDL-Tool-Suite-release-script' \
+    "https://api.github.com/repos/$REPO/releases/latest" 2>/dev/null \
+    | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{try{process.stdout.write(JSON.parse(s).tag_name||'')}catch{}})" || true)"
+fi
+
+if [[ -n "$LATEST_TAG" && "$LATEST_TAG" =~ ^v?([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
+  LATEST_VERSION="${BASH_REMATCH[1]}"
+  SUGGESTED="$(node - "$CURRENT" "$LATEST_VERSION" <<'NODE'
+const [current, latest] = process.argv.slice(2).map((s) => s.split('.').map(Number));
+const cmp = (a, b) => { for (let i = 0; i < 3; i++) if (a[i] !== b[i]) return a[i] > b[i] ? 1 : -1; return 0; };
+const next = cmp(current, latest) > 0 ? current : [latest[0], latest[1], latest[2] + 1];
+console.log(next.join('.'));
+NODE
+  )"
+  ok "Letzter GitHub-Release: v$LATEST_VERSION · Vorschlag für dieses Release: v$SUGGESTED"
+else
+  warn "Neuester GitHub-Release konnte nicht ermittelt werden. Verwende package.json als Ausgangspunkt."
+  SUGGESTED="$(node - "$CURRENT" <<'NODE'
+const v = process.argv[2].split('.').map(Number); v[2] += 1; console.log(v.join('.'));
+NODE
+  )"
+fi
+
+if [[ -z "$VERSION" ]]; then
+  VERSION="$SUGGESTED"
+  if (( ! YES )); then
+    read -r -p "Release-Version [$SUGGESTED] (Enter übernimmt den Vorschlag): " ENTERED </dev/tty || die "Keine Version eingegeben."
+    VERSION="${ENTERED:-$SUGGESTED}"
+  fi
+fi
+VERSION="${VERSION#v}"
+[[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || die "Ungültige Version: $VERSION (erwartet z. B. 1.0.6)"
 TAG="v$VERSION"
 step "Version $VERSION setzen"
 node - "$VERSION" <<'NODE'

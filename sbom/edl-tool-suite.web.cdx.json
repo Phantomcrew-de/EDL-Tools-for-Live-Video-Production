@@ -1,16 +1,16 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:dba1c4ef-7573-4fd8-b608-e9df413b0bc4",
+  "serialNumber": "urn:uuid:35a1fc12-8a8a-4415-a425-b6dec97b834b",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-04T19:40:17.363Z",
+    "timestamp": "2026-12-04T20:32:09.777Z",
     "tools": {
       "components": [
         {
           "type": "application",
           "name": "scripts/sbom-web.mjs",
-          "version": "1.0.5"
+          "version": "1.0.6"
         }
       ]
     },
@@ -18,7 +18,7 @@
       "type": "application",
       "bom-ref": "edl-tool-suite",
       "name": "EDL Tool Suite",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "description": "Live markers, review player, EDL editor, converter and SMPTE LTC tools for live productions and DaVinci Resolve.",
       "licenses": [
         {
@@ -55,11 +55,11 @@
       "type": "file",
       "bom-ref": "file:electron/main.js",
       "name": "electron/main.js",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "fed992ea664317fa74ec07d171676a34164fc992ac67be7ef260aaa68f781322"
+          "content": "0d30ca28dc3c5744cc1719bb99fd8afb0d67e6636823df26fedceea5d3273d5b"
         }
       ],
       "licenses": [
@@ -74,11 +74,11 @@
       "type": "file",
       "bom-ref": "file:electron/preload.js",
       "name": "electron/preload.js",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "9691b023420651cbc0f4c6b9392d5d8f6018c590bf2813d153f35688ef0b6f46"
+          "content": "589e220c0b03708db0de9b80c3a699092c6c605722e98ff1585040b7b47371e3"
         }
       ],
       "licenses": [
@@ -93,7 +93,7 @@
       "type": "file",
       "bom-ref": "file:web/404.html",
       "name": "web/404.html",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "hashes": [
         {
           "alg": "SHA-256",
@@ -112,7 +112,7 @@
       "type": "file",
       "bom-ref": "file:web/EDL_Tabs.html",
       "name": "web/EDL_Tabs.html",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "hashes": [
         {
           "alg": "SHA-256",
@@ -131,7 +131,7 @@
       "type": "file",
       "bom-ref": "file:web/app.html",
       "name": "web/app.html",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "hashes": [
         {
           "alg": "SHA-256",
@@ -150,7 +150,7 @@
       "type": "file",
       "bom-ref": "file:web/assets/css/landing.css",
       "name": "web/assets/css/landing.css",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "hashes": [
         {
           "alg": "SHA-256",
@@ -169,7 +169,7 @@
       "type": "file",
       "bom-ref": "file:web/assets/css/shell.css",
       "name": "web/assets/css/shell.css",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "hashes": [
         {
           "alg": "SHA-256",
@@ -188,7 +188,7 @@
       "type": "file",
       "bom-ref": "file:web/assets/css/site.css",
       "name": "web/assets/css/site.css",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "hashes": [
         {
           "alg": "SHA-256",
@@ -207,11 +207,11 @@
       "type": "file",
       "bom-ref": "file:web/assets/css/suite.css",
       "name": "web/assets/css/suite.css",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "0af7f2c5c8297c4f7693de841df8c14e4811eaa16b281f39ad7568926be783fb"
+          "content": "67c2ac121a906e24e7cbae9b8ac91e94413c673d022cd1b71fa7188e827178a4"
         }
       ],
       "licenses": [
@@ -226,7 +226,7 @@
       "type": "file",
       "bom-ref": "file:web/assets/js/edl-core.js",
       "name": "web/assets/js/edl-core.js",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "hashes": [
         {
           "alg": "SHA-256",
@@ -245,7 +245,7 @@
       "type": "file",
       "bom-ref": "file:web/assets/js/landing.js",
       "name": "web/assets/js/landing.js",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "hashes": [
         {
           "alg": "SHA-256",
@@ -264,7 +264,7 @@
       "type": "file",
       "bom-ref": "file:web/assets/js/ltc-core.js",
       "name": "web/assets/js/ltc-core.js",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "hashes": [
         {
           "alg": "SHA-256",
@@ -283,7 +283,7 @@
       "type": "file",
       "bom-ref": "file:web/assets/js/ltc-worklet.js",
       "name": "web/assets/js/ltc-worklet.js",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "hashes": [
         {
           "alg": "SHA-256",
@@ -302,7 +302,7 @@
       "type": "file",
       "bom-ref": "file:web/assets/js/redirect.js",
       "name": "web/assets/js/redirect.js",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "hashes": [
         {
           "alg": "SHA-256",
@@ -321,11 +321,11 @@
       "type": "file",
       "bom-ref": "file:web/assets/js/shell.js",
       "name": "web/assets/js/shell.js",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "dd6690f14676c4e63c47004cbd91ede03acc7af8d8c67595ae597ca38dc32f22"
+          "content": "7580bbaa4d14ab9da56d2967dee140ebd5d40f163bde4a37882e9ed83c6e6562"
         }
       ],
       "licenses": [
@@ -340,11 +340,11 @@
       "type": "file",
       "bom-ref": "file:web/assets/js/site.js",
       "name": "web/assets/js/site.js",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "0896038e36bab6465d1a7fb9ba51c46eb516e46bdedc61a253c3e8a0ac6ac2f9"
+          "content": "06036374553e4ceb4b242b70b8396b612569d01407eba0defa5b4f10660c0e90"
         }
       ],
       "licenses": [
@@ -359,7 +359,7 @@
       "type": "file",
       "bom-ref": "file:web/assets/js/tool-convert.js",
       "name": "web/assets/js/tool-convert.js",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "hashes": [
         {
           "alg": "SHA-256",
@@ -378,7 +378,7 @@
       "type": "file",
       "bom-ref": "file:web/assets/js/tool-editor.js",
       "name": "web/assets/js/tool-editor.js",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "hashes": [
         {
           "alg": "SHA-256",
@@ -397,7 +397,7 @@
       "type": "file",
       "bom-ref": "file:web/assets/js/tool-help.js",
       "name": "web/assets/js/tool-help.js",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "hashes": [
         {
           "alg": "SHA-256",
@@ -416,7 +416,7 @@
       "type": "file",
       "bom-ref": "file:web/assets/js/tool-live.js",
       "name": "web/assets/js/tool-live.js",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "hashes": [
         {
           "alg": "SHA-256",
@@ -435,7 +435,7 @@
       "type": "file",
       "bom-ref": "file:web/assets/js/tool-ltc.js",
       "name": "web/assets/js/tool-ltc.js",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "hashes": [
         {
           "alg": "SHA-256",
@@ -454,7 +454,7 @@
       "type": "file",
       "bom-ref": "file:web/assets/js/tool-player.js",
       "name": "web/assets/js/tool-player.js",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "hashes": [
         {
           "alg": "SHA-256",
@@ -473,11 +473,11 @@
       "type": "file",
       "bom-ref": "file:web/assets/js/ui.js",
       "name": "web/assets/js/ui.js",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "367b929a7e7e7d1f58ba4dd2807ea4ed0c491d6b1b626866a656405839d7cdc2"
+          "content": "1c577eb9af1c8d3ee7142b2b67c5fd97e95914f8faac9d25245a43d4c090aac1"
         }
       ],
       "licenses": [
@@ -492,11 +492,11 @@
       "type": "file",
       "bom-ref": "file:web/download.html",
       "name": "web/download.html",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "421bc254cd1d7d85bfe82ec25c0d70b823a37c72d7d184eaa753586c64092da9"
+          "content": "9ace34a17b77a31a6664e82125eb01fbc9159c431657d346e5dbf3578b1a22c1"
         }
       ],
       "licenses": [
@@ -511,7 +511,7 @@
       "type": "file",
       "bom-ref": "file:web/index.html",
       "name": "web/index.html",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "hashes": [
         {
           "alg": "SHA-256",
@@ -530,7 +530,7 @@
       "type": "file",
       "bom-ref": "file:web/manifest.webmanifest",
       "name": "web/manifest.webmanifest",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "hashes": [
         {
           "alg": "SHA-256",
@@ -549,11 +549,11 @@
       "type": "file",
       "bom-ref": "file:web/privacy.html",
       "name": "web/privacy.html",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "81edff10fbb506d136cd688730f31722f1e1f701f94258c9f5f65abcc384ba9e"
+          "content": "258453553eaa3718078530d2e794615adb4e437490985aeb493ac5d5bef6bec3"
         }
       ],
       "licenses": [
@@ -568,11 +568,11 @@
       "type": "file",
       "bom-ref": "file:web/sw.js",
       "name": "web/sw.js",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "4792ec67e38121ff5b81b1bba2da771a89c8974a5034979ced2d3549824248fe"
+          "content": "6b8a22e512d36bc7c2bd1fd5ce47ec8d8d652755e9bffc042c10f013c960df35"
         }
       ],
       "licenses": [
@@ -587,7 +587,7 @@
       "type": "file",
       "bom-ref": "file:web/tools/convert.html",
       "name": "web/tools/convert.html",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "hashes": [
         {
           "alg": "SHA-256",
@@ -606,7 +606,7 @@
       "type": "file",
       "bom-ref": "file:web/tools/editor.html",
       "name": "web/tools/editor.html",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "hashes": [
         {
           "alg": "SHA-256",
@@ -625,7 +625,7 @@
       "type": "file",
       "bom-ref": "file:web/tools/help.html",
       "name": "web/tools/help.html",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "hashes": [
         {
           "alg": "SHA-256",
@@ -644,7 +644,7 @@
       "type": "file",
       "bom-ref": "file:web/tools/live.html",
       "name": "web/tools/live.html",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "hashes": [
         {
           "alg": "SHA-256",
@@ -663,7 +663,7 @@
       "type": "file",
       "bom-ref": "file:web/tools/ltc.html",
       "name": "web/tools/ltc.html",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "hashes": [
         {
           "alg": "SHA-256",
@@ -682,7 +682,7 @@
       "type": "file",
       "bom-ref": "file:web/tools/player.html",
       "name": "web/tools/player.html",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "hashes": [
         {
           "alg": "SHA-256",

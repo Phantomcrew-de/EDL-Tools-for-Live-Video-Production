@@ -6,12 +6,16 @@
  *  - navigation & window.open locked, external links only https to an allow-list → system browser
  *  - permission handler: only audio input (LTC reader), clipboard write and fullscreen
  *  - strict CSP + security headers on every response, fuses flipped at package time
- *  - no telemetry, no auto-update, no network access except YouTube after user consent
+ *  - no telemetry; release checks and downloads run in the main process against fixed GitHub endpoints
  */
 'use strict';
 
 const { app, BrowserWindow, Menu, dialog, ipcMain, net, protocol, session, shell, systemPreferences } = require('electron');
 const path = require('node:path');
+const fs = require('node:fs');
+const crypto = require('node:crypto');
+const https = require('node:https');
+const { spawn } = require('node:child_process');
 const { pathToFileURL } = require('node:url');
 
 const SCHEME = 'app';
@@ -20,6 +24,13 @@ const ORIGIN = `${SCHEME}://${HOST}`;
 const WEB_ROOT = path.join(__dirname, '..', 'web');
 const IS_DEV = !app.isPackaged && process.env.EDL_DEV === '1';
 const PUBLIC_SITE = 'https://phantomcrew-de.github.io/EDL-Tools-for-Live-Video-Production/';
+const RELEASES_API = 'https://api.github.com/repos/Phantomcrew-de/EDL-Tools-for-Live-Video-Production/releases/latest';
+const RELEASES_PAGE = 'https://github.com/Phantomcrew-de/EDL-Tools-for-Live-Video-Production/releases';
+const UPDATE_STATE = path.join(app.getPath('userData'), 'update-state.json');
+const REPOSITORY_URL = 'https://github.com/Phantomcrew-de/EDL-Tools-for-Live-Video-Production';
+const COFFEE_URL = 'https://www.buymeacoffee.com/phantomcrew';
+let pendingRelease = null;
+let pendingUpdate = null;
 
 // External links that may be opened in the user's default browser
 const EXTERNAL_ALLOW = new Set([
@@ -222,6 +233,171 @@ function openExternal(url) {
 }
 
 /* ------------------------------------------------------------------ */
+/* Release updates                                                     */
+/* ------------------------------------------------------------------ */
+function httpsRequest(url, { headers = {}, redirects = 0 } = {}) {
+  return new Promise((resolve, reject) => {
+    let parsed;
+    try { parsed = new URL(url); } catch { return reject(new Error('Ungültige Update-Adresse')); }
+    if (parsed.protocol !== 'https:' || !['api.github.com', 'github.com', 'objects.githubusercontent.com', 'release-assets.githubusercontent.com'].includes(parsed.hostname)) {
+      return reject(new Error('Nicht erlaubter Update-Host'));
+    }
+    const req = https.get(parsed, { headers: { 'User-Agent': `EDL-Tool-Suite/${app.getVersion()}`, ...headers }, timeout: 15000 }, (res) => {
+      if ([301, 302, 303, 307, 308].includes(res.statusCode) && res.headers.location) {
+        res.resume();
+        if (redirects >= 5) return reject(new Error('Zu viele Weiterleitungen beim Update'));
+        return resolve(httpsRequest(new URL(res.headers.location, parsed).toString(), { headers, redirects: redirects + 1 }));
+      }
+      resolve(res);
+    });
+    req.on('timeout', () => req.destroy(new Error('Zeitüberschreitung beim Update')));
+    req.on('error', reject);
+  });
+}
+
+async function getLatestRelease() {
+  const res = await httpsRequest(RELEASES_API, { headers: { Accept: 'application/vnd.github+json' } });
+  if (res.statusCode !== 200) { res.resume(); throw new Error(`GitHub antwortete mit HTTP ${res.statusCode}`); }
+  const chunks = [];
+  for await (const chunk of res) chunks.push(chunk);
+  const data = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+  if (!/^v\d+\.\d+\.\d+(?:[-+][\w.-]+)?$/.test(data.tag_name || '') || !Array.isArray(data.assets)) throw new Error('Ungültige Release-Daten');
+  return data;
+}
+
+function versionParts(value) {
+  return String(value).replace(/^v/, '').split(/[+-]/, 1)[0].split('.').map((part) => Number.parseInt(part, 10) || 0);
+}
+
+function isNewer(latest, current) {
+  const a = versionParts(latest), b = versionParts(current);
+  for (let i = 0; i < Math.max(a.length, b.length); i++) {
+    if ((a[i] || 0) !== (b[i] || 0)) return (a[i] || 0) > (b[i] || 0);
+  }
+  return false;
+}
+
+function getUpdateAsset(release) {
+  const arch = process.arch === 'arm64' ? 'arm64' : 'x64';
+  const name = process.platform === 'win32' ? `EDL-Tool-Suite-Windows-${arch}-Setup.exe`
+    : process.platform === 'darwin' ? `EDL-Tool-Suite-macOS-${arch}.dmg`
+      : `EDL-Tool-Suite-Linux-${arch === 'arm64' ? 'arm64' : 'x86_64'}.AppImage`;
+  return release.assets.find((asset) => asset.name === name && Number.isFinite(asset.size) && asset.size > 0 && asset.size < 1_500_000_000);
+}
+
+function unusedDownloadPath(name, tag) {
+  const downloads = app.getPath('downloads');
+  const ext = path.extname(name), stem = path.basename(name, ext);
+  const safeTag = tag.replace(/[^\w.-]/g, '_');
+  let candidate = path.join(downloads, `${stem}-${safeTag}${ext}`), n = 1;
+  while (fs.existsSync(candidate)) candidate = path.join(downloads, `${stem}-${safeTag}-${n++}${ext}`);
+  return candidate;
+}
+
+async function downloadAsset(asset, tag) {
+  const url = `https://github.com/Phantomcrew-de/EDL-Tools-for-Live-Video-Production/releases/download/${encodeURIComponent(tag)}/${encodeURIComponent(asset.name)}`;
+  const target = unusedDownloadPath(asset.name, tag);
+  const res = await httpsRequest(url);
+  if (res.statusCode !== 200) { res.resume(); throw new Error(`Download fehlgeschlagen (HTTP ${res.statusCode})`); }
+  const tmp = `${target}.part`;
+  try {
+    await new Promise((resolve, reject) => {
+      let received = 0;
+      const out = fs.createWriteStream(tmp, { flags: 'wx', mode: 0o600 });
+      res.on('data', (chunk) => {
+        received += chunk.length;
+        if (received > 1_500_000_000) res.destroy(new Error('Update-Datei ist zu groß'));
+      });
+      out.on('finish', resolve);
+      out.on('error', reject);
+      res.on('error', reject);
+      res.pipe(out);
+    });
+    if (fs.statSync(tmp).size !== asset.size) throw new Error('Die heruntergeladene Datei ist unvollständig');
+    if (typeof asset.digest === 'string' && /^sha256:[a-f0-9]{64}$/i.test(asset.digest)) {
+      const actual = await new Promise((resolve, reject) => {
+        const hash = crypto.createHash('sha256');
+        const input = fs.createReadStream(tmp);
+        input.on('data', (chunk) => hash.update(chunk));
+        input.on('error', reject);
+        input.on('end', () => resolve(`sha256:${hash.digest('hex')}`));
+      });
+      if (actual.toLowerCase() !== asset.digest.toLowerCase()) throw new Error('SHA-256-Prüfung des Updates fehlgeschlagen');
+    }
+    fs.renameSync(tmp, target);
+    return target;
+  } catch (error) {
+    try { fs.rmSync(tmp, { force: true }); } catch { /* best-effort cleanup */ }
+    throw error;
+  }
+}
+
+function readSkippedVersion() {
+  try {
+    const saved = JSON.parse(fs.readFileSync(UPDATE_STATE, 'utf8'));
+    return typeof saved.skippedTag === 'string' ? saved.skippedTag : '';
+  } catch { return ''; }
+}
+
+function skipVersion(tag) {
+  try {
+    fs.mkdirSync(path.dirname(UPDATE_STATE), { recursive: true });
+    fs.writeFileSync(UPDATE_STATE, JSON.stringify({ skippedTag: tag }), { mode: 0o600 });
+  } catch { /* update check still works if preferences cannot be saved */ }
+}
+
+async function checkForUpdates() {
+  if (IS_DEV) return;
+  try {
+    const release = await getLatestRelease();
+    const current = app.getVersion();
+    if (!isNewer(release.tag_name, current) || release.tag_name === readSkippedVersion()) return;
+    pendingRelease = release;
+    pendingUpdate = { currentVersion: current, latestTag: release.tag_name, repositoryUrl: REPOSITORY_URL, coffeeUrl: COFFEE_URL };
+    const win = BrowserWindow.getAllWindows()[0];
+    if (win && !win.isDestroyed()) win.webContents.send('edl:update-available', pendingUpdate);
+  } catch {
+    // Updates are optional; offline or inaccessible GitHub must not interrupt app startup.
+  }
+}
+
+function isAppSender(event) {
+  return Boolean(event.senderFrame && isAppOrigin(event.senderFrame.url));
+}
+
+ipcMain.handle('edl:update-info', (event) => isAppSender(event) ? pendingUpdate : null);
+ipcMain.handle('edl:update-action', async (event, action) => {
+  if (!isAppSender(event) || !pendingUpdate || !pendingRelease) throw new Error('forbidden');
+  const tag = pendingUpdate.latestTag;
+  if (action === 'later') {
+    pendingUpdate = null;
+    pendingRelease = null;
+    return { ok: true };
+  }
+  if (action === 'skip') {
+    skipVersion(tag);
+    pendingUpdate = null;
+    pendingRelease = null;
+    return { ok: true };
+  }
+  if (action !== 'update') throw new Error('invalid action');
+  const asset = getUpdateAsset(pendingRelease);
+  if (!asset) throw new Error('Für dieses System ist kein passendes Installationspaket im Release vorhanden.');
+  const filepath = await downloadAsset(asset, tag);
+  if (process.platform === 'linux') {
+    fs.chmodSync(filepath, 0o700);
+    const child = spawn(filepath, [], { detached: true, stdio: 'ignore' });
+    child.unref();
+  } else {
+    const openError = await shell.openPath(filepath);
+    if (openError) throw new Error(openError);
+  }
+  pendingUpdate = null;
+  pendingRelease = null;
+  return { ok: true, filepath };
+});
+
+/* ------------------------------------------------------------------ */
 /* IPC (validated sender)                                              */
 /* ------------------------------------------------------------------ */
 ipcMain.handle('edl:clear-data', async (event) => {
@@ -271,6 +447,7 @@ app.whenReady().then(() => {
   hardenSession(session.defaultSession);
   buildMenu();
   createWindow();
+  setTimeout(() => { void checkForUpdates(); }, 1200);
   app.on('activate', () => { if (BrowserWindow.getAllWindows().length === 0) createWindow(); });
 });
 

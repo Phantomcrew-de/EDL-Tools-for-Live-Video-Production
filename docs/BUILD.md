@@ -99,13 +99,13 @@ npm run sbom           # sbom/edl-tool-suite.web.cdx.json (App-Code mit SHA-256)
 
 ## Auf GitHub veröffentlichen (macOS)
 
-`Publish-GitHub.command` doppelklicken (oder `bash scripts/publish-github.sh --version 1.0.3`). Das Skript
+`Publish-GitHub.command` doppelklicken (oder `bash scripts/publish-github.sh`). Das Skript ermittelt den neuesten GitHub-Release-Tag, schlägt die nächste Patch-Version vor und übernimmt sie nach Enter (oder erlaubt die Eingabe einer anderen Version). Mit `--version 1.0.6` lässt sich die Version direkt vorgeben; `--yes` übernimmt automatisch den Vorschlag. Die gewählte Version wird in `package.json`, App und Download-Seite gesetzt:
 
 1. prüft git/Node, installiert bei Bedarf die GitHub CLI (`brew install gh`) und meldet dich mit der Berechtigung `workflow` an,
-2. setzt die Version (package.json, App, Download-Seite), erzeugt `package-lock.json`, Service Worker und SBOM und führt die Tests aus,
+2. setzt die vorgeschlagene oder vorgegebene Version (package.json, App, Download-Seite), erzeugt `package-lock.json`, Service Worker und SBOM und führt die Tests aus,
 3. verbindet den Ordner mit dem Repository (funktioniert auch bei einem entpackten ZIP), zeigt die Änderungen und pusht nach `main` (die alten, redundanten Dateien werden dabei im Repo gelöscht),
 4. stellt GitHub Pages auf „GitHub Actions“ und bietet an, einen dauerhaften Android-Signaturschlüssel anzulegen (`~/.edl-tool-suite/android-release.jks`, Passwort im Schlüsselbund) und als Secret zu hinterlegen,
-5. pusht den Tag `v1.0.3` und verfolgt den Release-Build. Danach funktionieren die Links auf `download.html`.
+5. pusht den Tag der gewählten Version und verfolgt den Release-Build. Danach funktionieren die Links auf `download.html`.
 
 Optionen: `--no-release` (nur Code hochladen), `--no-watch`, `--repo owner/name`, `--yes`. Ist ein Build fehlgeschlagen: `./Publish-GitHub.command --retry` – der Tag wird ersetzt und neu gebaut.
 

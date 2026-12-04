@@ -34,6 +34,7 @@ for (const file of walk(join(root, 'web'))) {
         continue;
       }
       if (/^https:\/\/(github\.com|phantomcrew-de\.github\.io)\//.test(u)) continue; // links only, never loaded
+      if (/^https:\/\/www\.buymeacoffee\.com\/phantomcrew\/?$/.test(u) && file.endsWith('shell.js')) continue; // explicit, user-clicked support link in update prompt
       if (/^https:\/\/seu2\.cleverreach\.com\//.test(u) && file.endsWith('landing.js')) continue; // newsletter form, only framed after a click (two-click)
       if (/^http:\/\/localhost/.test(u)) continue;
       if (/^https?:\/\/(www\.)?(w3\.org|apple\.com)\//.test(u)) continue;
