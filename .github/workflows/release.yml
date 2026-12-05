@@ -111,7 +111,7 @@ jobs:
           cd out && rm -f SHA256SUMS.txt && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
       - name: Build provenance attestation (SLSA)
         continue-on-error: true   # not available for private repositories on free plans
-        uses: actions/attest-build-provenance@v2
+        uses: actions/attest-build-provenance@v4
         with: { subject-path: 'out/*' }
       - name: GitHub release
         env: { GH_TOKEN: '${{ github.token }}' }
