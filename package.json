@@ -58,7 +58,7 @@
     "cross-env": "^10.0.0",
     "electron": "^45.4.1",
     "electron-builder": "^26.15.6",
-    "playwright": "^1.57.0"
+    "playwright": "^1.65.2"
   },
   "build": {
     "appId": "de.phantomcrew.edlsuite",
