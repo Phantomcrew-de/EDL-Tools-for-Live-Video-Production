@@ -56,7 +56,7 @@
     "@capacitor/share": "^8.0.0",
     "@cyclonedx/cyclonedx-npm": "^7.0.1",
     "cross-env": "^10.0.0",
-    "electron": "^45.4.1",
+    "electron": "^45.6.2",
     "electron-builder": "^26.15.6",
     "playwright": "^1.57.0"
   },
